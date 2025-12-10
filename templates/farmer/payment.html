@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Deposit - KrishiRent</title>
+    <link rel="icon" href="/media/favi.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        :root {
+            --primary-orange: #FF9800;
+            --dark-orange: #F57C00;
+            --light-orange: #FFB74D;
+            --accent-yellow: #FFC107;
+            --text-color: #333;
+            --light-bg: #fff8f0;
+            --border-color: rgba(255, 152, 0, 0.2);
+            --shadow-color: rgba(255, 152, 0, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --success-green: #4CAF50;
+            --error-red: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 152, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255, 152, 0, 0.02) 0%, rgba(255, 193, 7, 0.02) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF9800' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--accent-yellow);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        /* Payment Card */
+        .payment-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+            border-radius: 25px 25px 0 0;
+        }
+
+        .payment-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-orange);
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .payment-title::before {
+            content: '💳';
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* Equipment Details */
+        .equipment-details {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.05), rgba(255, 193, 7, 0.05));
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-orange);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equipment-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 152, 0, 0.1);
+            border-radius: 50%;
+            transform: translate(20px, -20px);
+        }
+
+        .equipment-details h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-orange);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .equipment-details h3::before {
+            content: '🚜';
+            font-size: 1.8rem;
+        }
+
+        .equipment-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 152, 0, 0.1);
+        }
+
+        /* Amount Section */
+        .amount-section {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.1));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 193, 7, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amount-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-yellow), var(--primary-orange));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .amount-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .amount-label::before {
+            content: '💰';
+            font-size: 1.5rem;
+        }
+
+        .amount-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(255, 152, 0, 0.2);
+        }
+
+        .amount-description {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Payment Button */
+        .payment-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+            color: white;
+            border: none;
+            padding: 20px 30px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .payment-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .payment-button:hover::before {
+            left: 100%;
+        }
+
+        .payment-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 152, 0, 0.4);
+            background: linear-gradient(135deg, var(--dark-orange), var(--primary-orange));
+        }
+
+        .payment-button:active {
+            transform: translateY(-1px);
+        }
+
+        .payment-button i {
+            font-size: 1.5rem;
+        }
+
+        /* Security Info */
+        .security-info {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.05), rgba(67, 160, 71, 0.05));
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 4px solid var(--success-green);
+            position: relative;
+        }
+
+        .security-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 50%;
+            transform: translate(15px, -15px);
+        }
+
+        .security-info h4 {
+            color: var(--success-green);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .security-info h4::before {
+            content: '🔒';
+            font-size: 1.3rem;
+        }
+
+        .security-info p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Loading State */
+        .payment-button.loading {
+            opacity: 0.8;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .payment-button.loading::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 0 20px;
+            }
+
+            .container {
+                padding: 0 20px;
+                margin: 20px auto;
+            }
+
+            .payment-card {
+                padding: 30px 25px;
+            }
+
+            .payment-title {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .amount-value {
+                font-size: 2.5rem;
+            }
+
+            .payment-button {
+                padding: 18px 25px;
+                font-size: 1.1rem;
+            }
+
+            .equipment-details {
+                padding: 20px;
+            }
+
+            .amount-section {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 15px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo i {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 0 15px;
+                margin: 15px auto;
+            }
+
+            .payment-card {
+                padding: 25px 20px;
+            }
+
+            .payment-title {
+                font-size: 1.5rem;
+            }
+
+            .amount-value {
+                font-size: 2.2rem;
+            }
+
+            .payment-button {
+                padding: 15px 20px;
+                font-size: 1rem;
+                letter-spacing: 0.5px;
+            }
+
+            .equipment-name {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <a href="javascript:history.back()" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            <div class="logo">
+                <i class="fas fa-tractor"></i>
+                KrishiRent
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="payment-card">
+            <h1 class="payment-title">Pay Deposit</h1>
+            
+            <!-- Equipment Details -->
+            <div class="equipment-details">
+                <h3>Equipment Details</h3>
+                <div class="equipment-name">{{ req.equipment.name }}</div>
+            </div>
+
+            <!-- Amount Section -->
+            <div class="amount-section">
+                <div class="amount-label">Deposit Amount</div>
+                <div class="amount-value">₹{{ amount }}</div>
+                <div class="amount-description">Secure payment processed by Razorpay</div>
+            </div>
+
+            <!-- Payment Button -->
+            <button id="payBtn" class="payment-button">
+                <i class="fas fa-credit-card"></i>
+                Proceed to Pay
+            </button>
+
+            <!-- Security Info -->
+            <div class="security-info">
+                <h4>Secure Payment</h4>
+                <p>Your payment is secured with 256-bit SSL encryption. We use Razorpay's secure payment gateway to ensure your financial information is protected.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var options = {
+            "key": "{{ razorpay_key }}",
+            "amount": "{{ amount|floatformat:2|add:'0' }}",
+            "currency": "{{ currency }}",
+            "name": "KrishiRent",
+            "description": "Deposit Payment for {{ req.equipment.name }}",
+            "order_id": "{{ order_id }}",
+            "handler": function (response) {
+                // Show success message
+                showPaymentSuccess();
+                
+                // Redirect after a short delay
+                setTimeout(() => {
+                    window.location.href = "{{ callback_url }}?razorpay_payment_id=" + response.razorpay_payment_id + "&razorpay_order_id=" + response.razorpay_order_id;
+                }, 2000);
+            },
+            "prefill": {
+                "name": "{{ req.buyer.name }}",
+                "email": "{{ req.buyer.email }}"
+            },
+            "theme": {
+                "color": "#FF9800"
+            },
+            "modal": {
+                "ondismiss": function() {
+                    // Reset button state if payment is cancelled
+                    resetPaymentButton();
+                }
+            }
+        };
+
+        var rzp1 = new Razorpay(options);
+        
+        document.getElementById('payBtn').onclick = function (e) {
+            e.preventDefault();
+            
+            // Add loading state
+            const button = document.getElementById('payBtn');
+            button.classList.add('loading');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            // Open Razorpay checkout
+            rzp1.open();
+        }
+
+        function resetPaymentButton() {
+            const button = document.getElementById('payBtn');
+            button.classList.remove('loading');
+            button.innerHTML = '<i class="fas fa-credit-card"></i> Proceed to Pay';
+        }
+
+        function showPaymentSuccess() {
+            const button = document.getElementById('payBtn');
+            button.classList.remove('loading');
+            button.innerHTML = '<i class="fas fa-check-circle"></i> Payment Successful!';
+            button.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+            button.style.cursor = 'default';
+        }
+
+        // Handle payment errors
+        rzp1.on('payment.failed', function (response) {
+            resetPaymentButton();
+            alert('Payment failed: ' + response.error.description);
+        });
+    </script>
+</body>
+</html>

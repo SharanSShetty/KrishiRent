@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Equipment Submission - KrishiRent Admin</title>
+    <style>
+        /* Email-safe CSS */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8faf7;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .email-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .notification-title {
+            font-size: 24px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .submission-info {
+            background-color: #f8f9fa;
+            border-left: 4px solid #4CAF50;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .submission-info p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .seller-name {
+            font-size: 18px;
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .equipment-details {
+            background: linear-gradient(135deg, #f8faf7 0%, #e8f5e8 100%);
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .equipment-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .equipment-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 0 0 5px 0;
+        }
+
+        .equipment-brand {
+            font-size: 16px;
+            color: #666666;
+            margin: 0;
+        }
+
+        .details-grid {
+            display: table;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .detail-row {
+            display: table-row;
+        }
+
+        .detail-label {
+            display: table-cell;
+            padding: 12px 15px;
+            background-color: #f5f5f5;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 600;
+            color: #333333;
+            width: 35%;
+            vertical-align: top;
+        }
+
+        .detail-value {
+            display: table-cell;
+            padding: 12px 15px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            color: #666666;
+            vertical-align: top;
+        }
+
+        .detail-row:first-child .detail-label {
+            border-top-left-radius: 8px;
+        }
+
+        .detail-row:first-child .detail-value {
+            border-top-right-radius: 8px;
+        }
+
+        .detail-row:last-child .detail-label {
+            border-bottom-left-radius: 8px;
+            border-bottom: none;
+        }
+
+        .detail-row:last-child .detail-value {
+            border-bottom-right-radius: 8px;
+            border-bottom: none;
+        }
+
+        .availability-badges {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 5px;
+        }
+
+        .badge-rent {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .badge-purchase {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .action-section {
+            background-color: #fff8e1;
+            border: 1px solid #ffcc02;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .action-section h3 {
+            color: #f57f17;
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .action-section p {
+            color: #f57f17;
+            margin: 0 0 20px 0;
+            font-size: 14px;
+        }
+
+        .admin-button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 10px;
+        }
+
+        .admin-button:hover {
+            background-color: #45a049;
+        }
+
+        .admin-button.secondary {
+            background-color: #ff9800;
+        }
+
+        .admin-button.secondary:hover {
+            background-color: #f57c00;
+        }
+
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .equipment-name {
+                font-size: 20px;
+            }
+
+            .notification-title {
+                font-size: 20px;
+            }
+
+            .details-grid {
+                display: block;
+            }
+
+            .detail-row {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .detail-label,
+            .detail-value {
+                display: block;
+                width: 100%;
+                padding: 8px 12px;
+            }
+
+            .detail-label {
+                border-radius: 8px 8px 0 0;
+                border-bottom: none;
+            }
+
+            .detail-value {
+                border-radius: 0 0 8px 8px;
+                margin-bottom: 10px;
+            }
+
+            .admin-button {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .email-container {
+                background-color: #1a1a1a;
+            }
+
+            .content {
+                color: #ffffff;
+            }
+
+            .detail-value {
+                color: #cccccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <span class="header-icon">🚜</span>
+            <h1>KrishiRent</h1>
+            <p>Farm Equipment Rental Platform</p>
+            <div class="admin-badge">Admin Notification</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <div class="notification-title">New Equipment Submission</div>
+
+            <!-- Submission Info -->
+            <div class="submission-info">
+                <p class="seller-name">{{ seller.name }}</p>
+                <p><strong>Email:</strong> {{ seller.email }}</p>
+                <p><strong>Submitted:</strong> Just now</p>
+            </div>
+
+            <!-- Equipment Details -->
+            <div class="equipment-details">
+                <div class="equipment-header">
+                    <div class="equipment-name">{{ equipment.name }}</div>
+                    <div class="equipment-brand">{{ equipment.brand }} - {{ equipment.model }}</div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-row">
+                        <div class="detail-label">Condition</div>
+                        <div class="detail-value">{{ equipment.condition }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Description</div>
+                        <div class="detail-value">{{ equipment.description }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Rent Price (per day)</div>
+                        <div class="detail-value">₹{{ equipment.rent_price_per_day }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Purchase Price</div>
+                        <div class="detail-value">₹{{ equipment.purchase_price }}</div>
+                    </div>
+                </div>
+
+                <div class="availability-badges">
+                    {% if equipment.is_for_rent %}
+                    <span class="badge badge-rent">Available for Rent</span>
+                    {% endif %}
+                    {% if equipment.is_for_purchase %}
+                    <span class="badge badge-purchase">Available for Purchase</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Action Section -->
+            <div class="action-section">
+                <h3>
+                    <span class="action-icon">⚡</span>
+                    Action Required
+                </h3>
+                <p>
+                    This equipment submission is awaiting your review and approval.
+                    Please login to the admin panel to take action.
+                </p>
+                <a href="http://127.0.0.1:8000/manage/" class="admin-button">
+                    Review in Admin Panel
+                </a>
+                <a href="https://admin.krishirent.com/equipment/{{ equipment.id }}" class="admin-button secondary">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

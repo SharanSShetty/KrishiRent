@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Notifications - KrishiRent</title>
+    <link rel="icon" href="/media/favi.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF9800;
+            --dark-orange: #F57C00;
+            --light-orange: #FFB74D;
+            --accent-yellow: #FFC107;
+            --text-color: #333;
+            --light-bg: #fff8f0;
+            --border-color: rgba(255, 152, 0, 0.2);
+            --shadow-color: rgba(255, 152, 0, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --success-green: #4CAF50;
+            --error-red: #f44336;
+            --info-blue: #2196F3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 152, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255, 152, 0, 0.02) 0%, rgba(255, 193, 7, 0.02) 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF9800' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+            margin: -20px -20px 40px -20px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--accent-yellow);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+        }
+
+        .page-header {
+            padding: 40px 30px 30px;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.05), rgba(255, 193, 7, 0.05));
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-orange);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .page-title::before {
+            content: '🔔';
+            font-size: 2.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        .notifications-count {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-clear-all {
+            background: linear-gradient(135deg, var(--error-red), #d32f2f);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-clear-all::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-clear-all:hover::before {
+            left: 100%;
+        }
+
+        .btn-clear-all:hover {
+            background: linear-gradient(135deg, #d32f2f, var(--error-red));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .btn-mark-all-read {
+            background: linear-gradient(135deg, var(--info-blue), #1976D2);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-mark-all-read::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-mark-all-read:hover::before {
+            left: 100%;
+        }
+
+        .btn-mark-all-read:hover {
+            background: linear-gradient(135deg, #1976D2, var(--info-blue));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Notifications List */
+        .notifications-list {
+            padding: 0;
+        }
+
+        .notification {
+            border-bottom: 1px solid var(--border-color);
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .notification:last-child {
+            border-bottom: none;
+        }
+
+        .notification::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        .notification.unread {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.03), rgba(255, 193, 7, 0.03));
+        }
+
+        .notification.unread::before {
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-yellow));
+        }
+
+        .notification:hover {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.05), rgba(255, 193, 7, 0.05));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+
+        .notification-content {
+            flex: 1;
+            margin-right: 25px;
+        }
+
+        .notification-content p {
+            margin: 0 0 15px 0;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .notification-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .notification-links {
+            margin: 20px 0 15px 0;
+        }
+
+        .notification-links a {
+            display: inline-block;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-orange);
+            border-radius: 25px;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notification-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 152, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .notification-links a:hover::before {
+            left: 100%;
+        }
+
+        .notification-links a:hover {
+            background: var(--primary-orange);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+        }
+
+        .pay-deposit-link {
+            background: linear-gradient(135deg, var(--accent-yellow), var(--primary-orange)) !important;
+            color: white !important;
+            border: none !important;
+            font-weight: 700 !important;
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .pay-deposit-link:hover {
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-yellow)) !important;
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4) !important;
+        }
+
+        .timestamp {
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .timestamp::before {
+            content: '🕐';
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .btn-read {
+            background: linear-gradient(135deg, var(--success-green), #45a049);
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-read::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-read:hover::before {
+            left: 100%;
+        }
+
+        .btn-read:hover {
+            background: linear-gradient(135deg, #45a049, var(--success-green));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .no-notifications {
+            text-align: center;
+            color: #666;
+            padding: 80px 30px;
+            font-size: 1.2rem;
+        }
+
+        .no-notifications::before {
+            content: '📭';
+            display: block;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .no-notifications p {
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--dark-orange);
+        }
+
+        .no-notifications p:last-child {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        /* Status indicators */
+        .notification-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--error-red);
+            box-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+        }
+
+        .notification.read .notification-status {
+            background: var(--success-green);
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Confirmation modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            margin: 15% auto;
+            padding: 40px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 152, 0, 0.2);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+            border-radius: 25px 25px 0 0;
+        }
+
+        .modal h3 {
+            color: var(--dark-orange);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, var(--error-red), #d32f2f);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-confirm::before,
+        .btn-cancel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-confirm:hover::before,
+        .btn-cancel:hover::before {
+            left: 100%;
+        }
+
+        .btn-confirm:hover {
+            background: linear-gradient(135deg, #d32f2f, var(--error-red));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(244, 67, 54, 0.4);
+        }
+
+        .btn-cancel:hover {
+            background: linear-gradient(135deg, #5a6268, #6c757d);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(108, 117, 125, 0.4);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                margin: -10px -10px 20px -10px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 0 20px;
+            }
+
+            .page-header {
+                padding: 30px 20px 25px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .notification {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 25px 20px;
+            }
+
+            .notification-content {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .btn-read {
+                align-self: flex-start;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn-clear-all, .btn-mark-all-read {
+                width: 250px;
+                justify-content: center;
+                padding: 12px 25px;
+                font-size: 0.95rem;
+            }
+
+            .modal-content {
+                padding: 30px 25px;
+                margin: 20% auto;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn-confirm, .btn-cancel {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 15px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo i {
+                font-size: 1.8rem;
+            }
+
+            .page-title {
+                font-size: 1.7rem;
+            }
+
+            .notification {
+                padding: 20px 15px;
+            }
+
+            .notification-content p {
+                font-size: 1rem;
+            }
+
+            .modal-content {
+                padding: 25px 20px;
+                margin: 25% auto;
+            }
+
+            .modal h3 {
+                font-size: 1.3rem;
+            }
+
+            .modal p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <div class="header-content">
+        <a href="/user/dashboard" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <div class="logo">
+            <i class="fas fa-tractor"></i>
+            KrishiRent
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">All Notifications</h1>
+        <div class="notifications-count">Stay updated with your latest farming activities</div>
+        
+        {% if notifications %}
+            <div class="header-actions">
+                {% comment %} <a href="{% url 'mark_all_notifications_read' %}" class="btn-mark-all-read">
+                    <i class="fas fa-check-double"></i> Mark All as Read
+                </a> {% endcomment %}
+                <button onclick="showClearModal()" class="btn-clear-all">
+                    <i class="fas fa-trash-alt"></i> Clear All Notifications
+                </button>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="notifications-list">
+        {% if notifications %}
+            {% for n in notifications %}
+                <div class="notification {% if not n.is_read %}unread{% endif %}">
+                    <div class="notification-content">
+                        <p>{{ n.message }}</p>
+                        
+                        <div class="notification-links">
+                            {# Show pay deposit link if related to equipment_request #}
+                            {% if n.equipment_request and n.equipment_request.id %}
+                                <a href="{% url 'pay_deposit' n.equipment_request.id %}" class="pay-deposit-link">
+                                    <i class="fas fa-credit-card"></i> Proceed to Pay Deposit
+                                </a>
+                            {% endif %}
+                        </div>
+                        
+                        <p class="timestamp">{{ n.created_at }}</p>
+                    </div>
+                    
+                    {% if not n.is_read %}
+                        <a class="btn-read" href="{% url 'mark_notification_as_read' n.id %}">
+                            <i class="fas fa-check"></i> Mark as Read
+                        </a>
+                    {% endif %}
+                    
+                    <div class="notification-status"></div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-notifications">
+                <p>No notifications found.</p>
+                <p>You're all caught up! Check back later for farming updates.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="clearModal" class="modal">
+    <div class="modal-content">
+        <h3>⚠️ Confirm Clear All</h3>
+        <p>Are you sure you want to clear all notifications? This action cannot be undone and you'll lose all your farming activity updates.</p>
+        <div class="modal-buttons">
+            <button onclick="confirmClear()" class="btn-confirm">Yes, Clear All</button>
+            <button onclick="hideClearModal()" class="btn-cancel">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function showClearModal() {
+    document.getElementById('clearModal').style.display = 'block';
+}
+
+function hideClearModal() {
+    document.getElementById('clearModal').style.display = 'none';
+}
+
+function confirmClear() {
+    // Create a form and submit it to clear all notifications
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = "{% url 'clear_all_notifications' %}";
+    
+    // Add CSRF token
+    const csrfToken = document.createElement('input');
+    csrfToken.type = 'hidden';
+    csrfToken.name = 'csrfmiddlewaretoken';
+    csrfToken.value = '{{ csrf_token }}';
+    form.appendChild(csrfToken);
+    
+    document.body.appendChild(form);
+    form.submit();
+}
+
+// Close modal when clicking outside of it
+window.onclick = function(event) {
+    const modal = document.getElementById('clearModal');
+    if (event.target === modal) {
+        hideClearModal();
+    }
+}
+
+// Add keyboard support for modal
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        hideClearModal();
+    }
+});
+</script>
+
+</body>
+</html>

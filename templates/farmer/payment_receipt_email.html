@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>KrishiRent Deposit Receipt</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background:#f7f9fc; color:#333; }
+    .container { max-width:640px; margin:20px auto; background:#ffffff; border-radius:10px; padding:24px; border:1px solid #e6eef5; }
+    .title { font-size:20px; font-weight:700; color:#0b3d91; margin-bottom:10px; }
+    .section { margin:14px 0; }
+    .row { display:flex; justify-content:space-between; padding:6px 0; }
+    .label { color:#607d8b; font-size:13px; }
+    .value { font-weight:700; }
+    .muted { color:#666; font-size:12px; }
+    .btn { display:inline-block; background:#0b3d91; color:#fff; padding:10px 14px; border-radius:8px; text-decoration:none; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">Deposit Payment Receipt</div>
+    <p>Hello {{ buyer.name|default:buyer.email }},</p>
+    <p>Your deposit payment for the equipment below has been recorded successfully.</p>
+
+    <div class="section">
+      <div class="row"><div class="label">Equipment</div><div class="value">{{ equipment.name }}</div></div>
+      {% if equipment.brand %}<div class="row"><div class="label">Brand</div><div class="value">{{ equipment.brand }}</div></div>{% endif %}
+      {% if equipment.model %}<div class="row"><div class="label">Model</div><div class="value">{{ equipment.model }}</div></div>{% endif %}
+    </div>
+
+    <div class="section">
+      <div class="row"><div class="label">Seller</div><div class="value">{{ seller.username|default:seller.email }}</div></div>
+      <div class="row"><div class="label">Seller Email</div><div class="value">{{ seller.email }}</div></div>
+      {% if seller.phone %}<div class="row"><div class="label">Seller Phone</div><div class="value">{{ seller.phone }}</div></div>{% endif %}
+      {% if seller.location %}<div class="row"><div class="label">Seller Location</div><div class="value">{{ seller.location }}</div></div>{% endif %}
+    </div>
+
+    <div class="section">
+      <div class="row"><div class="label">Rental From</div><div class="value">{{ req.from_date }}</div></div>
+      <div class="row"><div class="label">Rental To</div><div class="value">{{ req.to_date }}</div></div>
+      {% if duration_days %}
+      <div class="row"><div class="label">Days</div><div class="value">{{ duration_days }}</div></div>
+      {% endif %}
+      {% if rent_per_day %}
+      <div class="row"><div class="label">Rent/Day</div><div class="value">₹{{ rent_per_day }}</div></div>
+      {% endif %}
+      {% if total_rent %}
+      <div class="row"><div class="label">Total Rent</div><div class="value">₹{{ total_rent }}</div></div>
+      {% endif %}
+    </div>
+
+    <p class="muted">The PDF receipt is attached to this email. You can also download it any time from your dashboard.</p>
+
+    <p class="muted">Thank you for using KrishiRent.</p>
+  </div>
+</body>
+</html>

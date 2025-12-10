@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Approved - KrishiRent</title>
+    <style>
+        /* Email-safe CSS */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8faf7;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .greeting {
+            font-size: 24px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .equipment-container {
+            background: linear-gradient(135deg, #f8faf7 0%, #e8f5e8 100%);
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .equipment-label {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .equipment-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+
+        .success-notice {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .success-notice h3 {
+            color: #155724;
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .success-notice p {
+            color: #155724;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .success-icon {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .footer-message {
+            font-size: 16px;
+            color: #4CAF50;
+            margin-top: 30px;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .equipment-name {
+                font-size: 20px;
+            }
+
+            .greeting {
+                font-size: 20px;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .email-container {
+                background-color: #1a1a1a;
+            }
+
+            .content {
+                color: #ffffff;
+            }
+
+            .message {
+                color: #cccccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <span class="header-icon">🚜</span>
+            <h1>KrishiRent</h1>
+            <p>Farm Equipment Rental Platform</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <div class="greeting">Hello {{ seller.name }}!</div>
+
+            <p class="message">
+                Great news! Your equipment listing has been reviewed and approved by our team.
+                It is now live and available for rent on our platform.
+            </p>
+
+            <!-- Equipment Container -->
+            <div class="equipment-container">
+                <div class="equipment-label">Approved Equipment</div>
+                <div class="equipment-name">{{ equipment.name }}</div>
+                <div class="status-badge">✓ Live on Platform</div>
+            </div>
+
+            <!-- Success Notice -->
+            <div class="success-notice">
+                <h3>
+                    <span class="success-icon">🎉</span>
+                    What's Next?
+                </h3>
+                <p>
+                    Your equipment is now visible to farmers in your area. You'll receive notifications when someone requests to rent your equipment. Keep your equipment well-maintained and ready for rental to maximize your earnings!
+                </p>
+            </div>
+
+            <p class="footer-message">
+                Thank you for contributing to our farming community!
+            </p>
+        </div>
+    </div>
+</body>
+</html>

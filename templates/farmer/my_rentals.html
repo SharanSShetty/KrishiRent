@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Rentals</title>
+    <link rel="icon" href="/media/favi.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #FF9800;
+            --dark-orange: #E67E22;
+            --light-orange: #FFB74D;
+            --accent-yellow: #FFC107;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --light-bg: #fff8f0;
+            --card-bg: #ffffff;
+            --border-color: #e5e5e5;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light-bg);
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(255, 152, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255, 152, 0, 0.02) 0%, rgba(255, 193, 7, 0.02) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Modernized navbar with cleaner design and better spacing */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: #fff;
+            padding: 16px 32px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .brand { 
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+        }
+        
+        .brand i { 
+            color: var(--accent-yellow);
+            font-size: 1.5rem;
+        }
+        
+        .back-link { 
+            color: #fff;
+            text-decoration: none;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .back-link:hover { 
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .container { 
+            max-width: 1000px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+        
+        h1 { 
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 24px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+        }
+        
+        .card { 
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .list { 
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        /* Enhanced item card with better visual hierarchy and spacing */
+        .item { 
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 18px;
+            align-items: start;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-orange);
+        }
+        
+        .thumb { 
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #fff8f0 0%, #ffe8d6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-orange);
+            font-size: 12px;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+        
+        .title { 
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .meta { 
+            color: var(--text-secondary);
+            font-size: 13px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+        
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .badge { 
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge.approved { 
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .badge.returned { 
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .seller { 
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+        
+        .actions { 
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        /* Improved button styling with better hover states */
+        .btn { 
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        
+        .btn.primary { 
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+            color: #fff;
+        }
+        
+        .btn.primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            filter: brightness(1.05);
+        }
+        
+        .btn.outline { 
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .btn.outline:hover { 
+            background: var(--light-bg);
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+        
+        .empty { 
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 48px 20px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+            
+            .brand {
+                font-size: 1.1rem;
+            }
+            
+            .container {
+                margin: 24px auto;
+                padding: 0 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .item { 
+                grid-template-columns: 80px 1fr;
+                gap: 14px;
+            }
+            
+            .thumb {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .actions { 
+                grid-column: 1 / -1;
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                margin-top: 8px;
+            }
+            
+            .btn {
+                padding: 9px 14px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+            
+            .brand {
+                font-size: 1rem;
+                gap: 8px;
+            }
+            
+            .brand i {
+                font-size: 1.3rem;
+            }
+            
+            .back-link {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .card {
+                padding: 16px;
+            }
+            
+            .item {
+                padding: 12px;
+                gap: 12px;
+            }
+            
+            .meta {
+                gap: 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="brand">
+            <i class="fas fa-tractor"></i>
+            My Rentals
+        </div>
+        <a href="javascript:history.back()" class="back-link" title="Go Back">← Back</a>
+    </div>
+
+    <div class="container">
+        <h1>My Rentals</h1>
+        <div class="card">
+            {% if rentals %}
+                <div class="list">
+                    {% for r in rentals %}
+                        <div class="item">
+                            {% with first_image=r.equipment.images.first %}
+                                {% if first_image %}
+                                    <img class="thumb" src="{{ first_image.image.url }}" alt="{{ r.equipment.name }}" />
+                                {% else %}
+                                    <div class="thumb">No image</div>
+                                {% endif %}
+                            {% endwith %}
+                            <div>
+                                <div class="title">{{ r.equipment.name }}</div>
+                                <div class="seller">Seller: {{ r.equipment.seller.username|default:r.equipment.seller.email }}{% if r.equipment.seller.location %} • {{ r.equipment.seller.location }}{% endif %}</div>
+                                <div class="meta">
+                                    <span>📅 From: {{ r.from_date }}</span>
+                                    <span>📅 To: {{ r.to_date }}</span>
+                                    <span>💰 Deposit: ₹5,000</span>
+                                    {% if r.returned_at %}<span>✓ Returned: {{ r.returned_at }}</span>{% endif %}
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <span class="badge {% if r.status == 'approved' %}approved{% else %}returned{% endif %}">
+                                        {{ r.status|title }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="actions">
+                                <a class="btn outline" href="{% url 'equipment_detail' r.equipment.id %}">View</a>
+                                <a class="btn primary" href="{% url 'download_deposit_receipt' r.id %}">Download Receipt</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">No rentals found yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

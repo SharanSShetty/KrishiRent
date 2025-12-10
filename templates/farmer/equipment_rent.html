@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment for Rent</title>
+    <link rel="icon" href="/media/favi.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF9800;
+            --dark-orange: #F57C00;
+            --light-orange: #FFB74D;
+            --accent-yellow: #FFC107;
+            --text-color: #333;
+            --light-bg: #fff8f0;
+            --border-color: rgba(255, 152, 0, 0.2);
+            --shadow-color: rgba(255, 152, 0, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 152, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255, 152, 0, 0.02) 0%, rgba(255, 193, 7, 0.02) 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF9800' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out, floatAnimation 4s ease-in-out infinite 2s;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .navbar h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInLeft 1s ease-out 0.3s both;
+        }
+
+        .navbar h2 i {
+            font-size: 2.2rem;
+            color: var(--accent-yellow);
+            animation: bounce 2s infinite;
+        }
+
+        .navbar::after {
+            content: '⚙️';
+            position: absolute;
+            right: 30px;
+            font-size: 1.5rem;
+            animation: rotateGear 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes rotateGear {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-3deg);
+            }
+            75% {
+                transform: rotate(3deg);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark-orange);
+            font-size: 2.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            background: linear-gradient(90deg, var(--dark-orange), var(--primary-orange), var(--accent-yellow), var(--primary-orange), var(--dark-orange));
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        h1::before {
+            content: '🌾';
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+            border-radius: 2px;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .equipment-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            overflow: hidden;
+            text-decoration: none;
+            box-shadow: 0 15px 40px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: block;
+            position: relative;
+            animation: fadeInScale 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .equipment-card:nth-child(1) { animation-delay: 0.1s; }
+        .equipment-card:nth-child(2) { animation-delay: 0.2s; }
+        .equipment-card:nth-child(3) { animation-delay: 0.3s; }
+        .equipment-card:nth-child(4) { animation-delay: 0.4s; }
+        .equipment-card:nth-child(5) { animation-delay: 0.5s; }
+        .equipment-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .equipment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(255, 152, 0, 0.25);
+            border-color: rgba(255, 152, 0, 0.4);
+        }
+
+        /* Blurred state for booked equipment */
+        .blurred {
+            filter: blur(2px);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .blurred::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 152, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Overlay for booked equipment - Stamp Seal Design */
+        .overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            background: rgba(220, 53, 69, 0.15);
+            color: #dc3545;
+            padding: 20px 30px;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 1.3rem;
+            z-index: 10;
+            border: 6px solid #dc3545;
+            box-shadow: 
+                inset 0 0 20px rgba(220, 53, 69, 0.3),
+                0 4px 15px rgba(220, 53, 69, 0.4);
+            backdrop-filter: blur(2px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: stampAppear 0.5s ease-out, subtleRotate 3s ease-in-out infinite;
+            font-family: 'Courier New', monospace;
+            line-height: 1.3;
+        }
+
+        .overlay::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 3px dashed #dc3545;
+            opacity: 0.6;
+        }
+
+        .overlay::after {
+            content: '✗';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            opacity: 0.15;
+            font-weight: 900;
+            z-index: -1;
+        }
+
+        @keyframes stampAppear {
+            0% {
+                transform: translate(-50%, -50%) rotate(-15deg) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(-15deg) scale(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes subtleRotate {
+            0%, 100% {
+                transform: translate(-50%, -50%) rotate(-15deg);
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(-12deg);
+            }
+        }
+
+        .equipment-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .equipment-card:hover img {
+            transform: scale(1.1) rotate(1deg);
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .equipment-card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-orange);
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .equipment-card:hover .card-content h3 {
+            transform: translateX(5px);
+            color: var(--primary-orange);
+        }
+
+        .equipment-card h3::before {
+            content: '🌾';
+            font-size: 1.2rem;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary-orange);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .price::before {
+            content: '💰';
+            font-size: 1.1rem;
+        }
+
+        .no-image {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.05), rgba(255, 193, 7, 0.05));
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 1.1rem;
+            font-weight: 600;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .no-image::before {
+            content: '📷';
+            font-size: 3rem;
+            opacity: 0.5;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -70%);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.8s both, floatAnimation 6s ease-in-out infinite 2s;
+        }
+
+        .empty-state::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+        }
+
+        .empty-state h3 {
+            color: var(--dark-orange);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .empty-state h3::before {
+            content: '🚜';
+            font-size: 2rem;
+        }
+
+        .empty-state p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Image rotator */
+        .image-rotator {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            background: #fafafa;
+        }
+        .image-rotator .rotator-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .6s ease;
+        }
+        .image-rotator .rotator-frame.active {
+            opacity: 1;
+        }
+
+        #rent-search-form {
+            margin: 10px 0 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            animation: slideInFromLeft 1s ease-out 0.5s both;
+        }
+
+        #rent-search-form input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 12px var(--shadow-color);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #rent-search-form input:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+            transform: scale(1.02);
+        }
+
+        #rent-search-form button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary-orange);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            transform-style: preserve-3d;
+        }
+
+        #rent-search-form button:hover {
+            background: var(--dark-orange);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+        }
+
+        #rent-search-form button:active {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        #rent-search-form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        #rent-search-form button:hover::before {
+            left: 100%;
+        }
+
+        /* Added search icon animation */
+        .search-icon {
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        #rent-search-form button:hover .search-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        #useMyLocation {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: white;
+            color: #555;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #useMyLocation:hover {
+            border-color: var(--primary-orange);
+            background: var(--light-bg);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.2);
+        }
+
+        #useMyLocation:active {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Enhanced location icon with pulse and wiggle animations */
+        .loc-icon {
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        #useMyLocation:hover .loc-icon {
+            animation: locationPulse 0.6s ease-in-out, wiggle 0.8s ease-in-out;
+            color: var(--primary-orange);
+            transform: scale(1.2);
+        }
+
+        /* Added new keyframe animations for location button */
+        @keyframes locationPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        @keyframes searchBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        /* Added ripple effect for buttons */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Floating Back Button */
+        .floating-back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            cursor: pointer;
+            animation: fadeInScale 0.8s ease-out 1s both, floatAnimation 3s ease-in-out infinite 2s;
+        }
+
+        .floating-back-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 152, 0, 0.5);
+            background: linear-gradient(135deg, var(--dark-orange) 0%, var(--primary-orange) 100%);
+        }
+
+        .floating-back-btn:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .floating-back-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .floating-back-btn:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar h2 {
+                font-size: 1.5rem;
+            }
+
+            .navbar h2 i {
+                font-size: 1.8rem;
+            }
+
+            .navbar::after {
+                right: 15px;
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+                margin-bottom: 25px;
+                flex-direction: row;
+                text-align: center;
+                gap: 8px;
+            }
+
+            h1::before {
+                font-size: 2rem;
+            }
+
+            /* Display 2 cards per row on mobile */
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                margin-top: 30px;
+            }
+
+            .equipment-card {
+                margin: 0;
+                border-radius: 18px;
+            }
+
+            .equipment-card img,
+            .image-rotator {
+                height: 180px;
+            }
+
+            .no-image {
+                height: 180px;
+                font-size: 0.95rem;
+            }
+
+            .no-image::before {
+                font-size: 2.5rem;
+            }
+
+            .card-content {
+                padding: 15px;
+            }
+
+            .equipment-card h3 {
+                font-size: 1rem;
+                margin-bottom: 10px;
+                gap: 6px;
+            }
+
+            .equipment-card h3::before {
+                font-size: 1rem;
+            }
+
+            .price {
+                font-size: 1rem;
+                margin-bottom: 10px;
+                gap: 6px;
+            }
+
+            .price::before {
+                font-size: 0.95rem;
+            }
+
+            .overlay {
+                font-size: 0.75rem;
+                padding: 10px 15px;
+                width: 120px;
+                height: 120px;
+                border: 4px solid #dc3545;
+                letter-spacing: 1px;
+            }
+
+            .overlay::before {
+                border: 2px dashed #dc3545;
+            }
+
+            .overlay::after {
+                font-size: 3.5rem;
+            }
+
+            /* Make search form stack on mobile */
+            #rent-search-form {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            #rent-search-form input,
+            #rent-search-form button,
+            #rent-search-form a,
+            #useMyLocation {
+                width: 100%;
+            }
+
+            .floating-back-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .empty-state {
+                padding: 40px 20px;
+            }
+
+            .empty-state h3 {
+                font-size: 1.5rem;
+                flex-direction: column;
+            }
+
+            .empty-state p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar h2 {
+                font-size: 1.3rem;
+            }
+
+            .navbar h2 i {
+                font-size: 1.6rem;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            h1::before {
+                font-size: 1.8rem;
+            }
+
+            /* Keep 2 cards per row even on very small screens */
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .equipment-card {
+                margin: 0;
+                border-radius: 16px;
+            }
+
+            .equipment-card img,
+            .image-rotator {
+                height: 150px;
+            }
+
+            .no-image {
+                height: 150px;
+                font-size: 0.85rem;
+            }
+
+            .no-image::before {
+                font-size: 2rem;
+            }
+
+            .card-content {
+                padding: 12px;
+            }
+
+            .equipment-card h3 {
+                font-size: 0.9rem;
+                gap: 5px;
+            }
+
+            .equipment-card h3::before {
+                font-size: 0.9rem;
+            }
+
+            .price {
+                font-size: 0.9rem;
+                gap: 5px;
+            }
+
+            .price::before {
+                font-size: 0.85rem;
+            }
+
+            .overlay {
+                font-size: 0.65rem;
+                padding: 8px 12px;
+                width: 100px;
+                height: 100px;
+                border: 3px solid #dc3545;
+                letter-spacing: 0.5px;
+            }
+
+            .overlay::before {
+                border: 2px dashed #dc3545;
+            }
+
+            .overlay::after {
+                font-size: 3rem;
+            }
+
+            /* Distance/location text smaller */
+            .card-content div[style*="margin-top:6px"] {
+                font-size: 0.75rem !important;
+                margin-top: 4px !important;
+            }
+
+            .floating-back-btn {
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        /* For very small screens (< 360px) */
+        @media (max-width: 360px) {
+            .equipment-grid {
+                gap: 10px;
+            }
+
+            .card-content {
+                padding: 10px;
+            }
+
+            .equipment-card h3 {
+                font-size: 0.85rem;
+            }
+
+            .price {
+                font-size: 0.85rem;
+            }
+
+            .equipment-card img,
+            .image-rotator {
+                height: 130px;
+            }
+
+            .no-image {
+                height: 130px;
+                font-size: 0.8rem;
+            }
+
+            .no-image::before {
+                font-size: 1.8rem;
+            }
+
+            .overlay {
+                font-size: 0.6rem;
+                width: 90px;
+                height: 90px;
+                padding: 6px 10px;
+            }
+
+            .overlay::after {
+                font-size: 2.5rem;
+            }
+
+            .card-content div[style*="margin-top:6px"] {
+                font-size: 0.7rem !important;
+            }
+        }
+    </style>
+</head>
+<body data-profile-complete="{% if profile_complete %}true{% else %}false{% endif %}">
+    <!-- Floating Back Button -->
+    <a href="{% url 'dashboard' %}" class="floating-back-btn" title="Back to Dashboard">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <div class="navbar">
+        <h2>
+            <i class="fas fa-tractor"></i>
+            KrishiRent
+        </h2>
+    </div>
+
+    <div class="container">
+        <h1>Equipment Available for Rent</h1>
+        {% if not profile_complete %}
+        <div id="profile-warning" style="margin:15px 0; padding:14px 16px; border-radius:12px; background: #FFF3CD; color:#856404; border:1px solid #FFEEBA; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:20px;">⚠️</span>
+            <div>
+                Please complete your profile to request rentals.
+                Missing: {{ missing_fields|join:", " }}. 
+                <a href="{% url 'profile' %}" style="color:#0c5460; font-weight:600; text-decoration:underline;">Go to Profile</a>
+            </div>
+        </div>
+        {% endif %}
+
+        <form id="rent-search-form" method="get" action="">
+            <input type="text" id="search-input" name="q" value="{{ q|default:'' }}" placeholder="">
+            <button type="submit">
+                <i class="fas fa-search search-icon"></i>
+                Search
+            </button>
+            {% if q %}
+            <a href="?" style="padding:12px 16px; border-radius:12px; border:1px solid var(--border-color); background:white; color:#555; text-decoration:none;">Clear</a>
+            {% endif %}
+            <button type="button" id="useMyLocation" title="Sort by nearest to me">
+                <i class="fas fa-map-marker-alt loc-icon"></i>
+                <span class="loc-text">Use My Location</span>
+            </button>
+        </form>
+        {% if q %}
+        <div style="margin-bottom: 10px; color:#666;">Showing results for equipment: <strong>{{ q }}</strong></div>
+        {% endif %}
+
+        <div class="equipment-grid">
+            {% for equipment in equipments %}
+                {% if equipment.is_booked %}
+                    <div class="equipment-card blurred">
+                        <div class="image-rotator" data-interval="2500">
+                            {% if equipment.images.all %}
+                                {% for img in equipment.images.all %}
+                                    <img class="rotator-frame {% if forloop.first %}active{% endif %}" src="{{ img.image.url }}" alt="{{ equipment.name }}">
+                                {% endfor %}
+                            {% else %}
+                                <div class="no-image">
+                                    No Image Available
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ equipment.name }}</h3>
+                            <div class="price">₹{{ equipment.rent_price_per_day }}/day</div>
+                            {% if equipment.seller.location or equipment.distance_km %}
+                            <div style="margin-top:6px; color:#666; font-weight:600;">
+                                {% if equipment.seller.location %}📍 {{ equipment.seller.location }}{% endif %}
+                                {% if equipment.distance_km %}
+                                    {% if equipment.seller.location %} • {% endif %}
+                                    {{ equipment.distance_km|floatformat:1 }} km away
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="overlay">Already Booked</div>
+                    </div>
+                {% else %}
+                    <a href="{% url 'equipment_detail' equipment.id %}" class="equipment-card">
+                        <div class="image-rotator" data-interval="2500">
+                            {% if equipment.images.all %}
+                                {% for img in equipment.images.all %}
+                                    <img class="rotator-frame {% if forloop.first %}active{% endif %}" src="{{ img.image.url }}" alt="{{ equipment.name }}">
+                                {% endfor %}
+                            {% else %}
+                                <div class="no-image">
+                                    No Image Available
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="card-content">
+                            <h3>{{ equipment.name }}</h3>
+                            <div class="price">₹{{ equipment.rent_price_per_day }}/day</div>
+                            {% if equipment.seller.location or equipment.distance_km %}
+                            <div style="margin-top:6px; color:#666; font-weight:600;">
+                                {% if equipment.seller.location %}📍 {{ equipment.seller.location }}{% endif %}
+                                {% if equipment.distance_km %}
+                                    {% if equipment.seller.location %} • {% endif %}
+                                    {{ equipment.distance_km|floatformat:1 }} km away
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    <script>
+        (function(){
+            // Typing animation for search placeholder
+            const searchInput = document.getElementById('search-input');
+            if (searchInput && !searchInput.value) {
+                const placeholderTexts = [
+                    'Search by name or brand...',
+                    'Try: Tractor, Harvester...',
+                    'Find: John Deere, Mahindra...',
+                    'Search equipment...'
+                ];
+                let textIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+                let typingSpeed = 100;
+
+                function typePlaceholder() {
+                    const currentText = placeholderTexts[textIndex];
+                    
+                    if (!isDeleting) {
+                        searchInput.placeholder = currentText.substring(0, charIndex + 1);
+                        charIndex++;
+                        
+                        if (charIndex === currentText.length) {
+                            isDeleting = true;
+                            typingSpeed = 2000; // Pause at end
+                        } else {
+                            typingSpeed = 100;
+                        }
+                    } else {
+                        searchInput.placeholder = currentText.substring(0, charIndex - 1);
+                        charIndex--;
+                        
+                        if (charIndex === 0) {
+                            isDeleting = false;
+                            textIndex = (textIndex + 1) % placeholderTexts.length;
+                            typingSpeed = 500; // Pause before next text
+                        } else {
+                            typingSpeed = 50;
+                        }
+                    }
+                    
+                    setTimeout(typePlaceholder, typingSpeed);
+                }
+
+                // Start typing animation after a short delay
+                setTimeout(typePlaceholder, 500);
+
+                // Stop animation when user focuses on input
+                searchInput.addEventListener('focus', function() {
+                    searchInput.placeholder = 'Search by name or brand...';
+                });
+            }
+
+            const profileComplete = document.body.dataset.profileComplete === 'true';
+            if (!profileComplete) {
+                const cards = document.querySelectorAll('.equipment-card[href]');
+                cards.forEach(a => {
+                    a.addEventListener('click', function(e){
+                        e.preventDefault();
+                        alert('Please complete your profile before making a rent request. You will be redirected to your profile page.');
+                        window.location.href = "{% url 'profile' %}";
+                    });
+                });
+            }
+
+            // Use browser geolocation to append lat/lng to current URL and reload
+            const btn = document.getElementById('useMyLocation');
+            if (btn && 'geolocation' in navigator) {
+                btn.addEventListener('click', () => {
+                    const text = btn.querySelector('.loc-text');
+                    const prev = text ? text.textContent : '';
+                    if (text) text.textContent = 'Getting location…';
+                    btn.disabled = true;
+                    navigator.geolocation.getCurrentPosition(
+                        pos => {
+                            const { latitude, longitude } = pos.coords;
+                            const url = new URL(window.location.href);
+                            url.searchParams.set('lat', latitude.toString());
+                            url.searchParams.set('lng', longitude.toString());
+                            // preserve any existing params (like q)
+                            window.location.href = url.toString();
+                        },
+                        err => {
+                            alert('Unable to get your location: ' + (err && err.message ? err.message : 'Unknown error'));
+                            if (text) text.textContent = prev;
+                            btn.disabled = false;
+                        },
+                        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                    );
+                });
+            }
+            // Image rotator per card
+            const rotators = document.querySelectorAll('.image-rotator');
+            rotators.forEach(rot => {
+                const frames = rot.querySelectorAll('.rotator-frame');
+                if (!frames || frames.length <= 1) return;
+                let idx = 0;
+                const intervalMs = parseInt(rot.getAttribute('data-interval') || '2500', 10);
+                setInterval(() => {
+                    frames[idx].classList.remove('active');
+                    idx = (idx + 1) % frames.length;
+                    frames[idx].classList.add('active');
+                }, intervalMs);
+            });
+
+            function createRipple(event) {
+                const button = event.currentTarget;
+                const circle = document.createElement("span");
+                const diameter = Math.max(button.clientWidth, button.clientHeight);
+                const radius = diameter / 2;
+
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+                circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+                circle.classList.add("ripple");
+
+                const ripple = button.getElementsByClassName("ripple")[0];
+                if (ripple) {
+                    ripple.remove();
+                }
+
+                button.appendChild(circle);
+            }
+
+            // Add ripple effect to search button and location button
+            const searchBtn = document.querySelector('#rent-search-form button[type="submit"]');
+            const locationBtn = document.getElementById('useMyLocation');
+            
+            if (searchBtn) {
+                searchBtn.addEventListener('click', createRipple);
+            }
+            if (locationBtn) {
+                locationBtn.addEventListener('click', createRipple);
+            }
+        })();
+    </script>
+</body>
+</html>

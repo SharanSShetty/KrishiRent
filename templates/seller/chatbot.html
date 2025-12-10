@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kira - KrishiRent</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/media/fav.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --krishi-green-dark: #388E3C;
+            --krishi-green-medium: #4CAF50;
+            --krishi-green-light: #8BC34A;
+            --krishi-yellow: #CDDC39;
+            --krishi-orange: #FF9800;
+            --krishi-red: #f44336;
+            --krishi-blue: #2196F3;
+            --text-dark: #333;
+            --text-medium: #666;
+            --text-light: #999;
+            --bg-light: #f8faf7;
+            --bg-white: rgba(255, 255, 255, 0.98);
+            --border-color: rgba(76, 175, 80, 0.1);
+            --shadow-light: rgba(76, 175, 80, 0.08);
+            --shadow-medium: rgba(76, 175, 80, 0.15);
+            --shadow-strong: rgba(76, 175, 80, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 195, 74, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(76, 175, 80, 0.02) 0%, rgba(205, 220, 57, 0.02) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234CAF50' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        #chat-container {
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            background: var(--bg-white);
+            padding: 0;
+            border-radius: 20px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px var(--shadow-medium);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #chat-header {
+            background: linear-gradient(135deg, var(--krishi-green-dark), var(--krishi-green-medium));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            animation: fadeInDown 1s ease-out 0.3s both;
+        }
+
+        #chat-header h4 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #chat-header h4 i {
+            font-size: 2rem;
+            color: var(--krishi-yellow);
+            animation: bounce 2s infinite;
+        }
+
+        #chat-header .subtitle {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        #status-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 12px;
+            height: 12px;
+            background: var(--krishi-yellow);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        #chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* Floating background icons (inside chat card) */
+        .floating-elements {
+            position: absolute; /* inside #chat-box without affecting layout height */
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0; /* behind chat content */
+        }
+        .floating-icon {
+            position: absolute; /* relative to .floating-elements */
+            color: rgba(76, 175, 80, 0.20);
+            animation: floatIcon 8s ease-in-out infinite;
+        }
+        /* Ensure messages render above floating icons */
+        #chat-box .message-wrapper { position: relative; z-index: 1; }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(3deg); }
+            50% { transform: translateY(-25px) rotate(-3deg); }
+            75% { transform: translateY(-10px) rotate(2deg); }
+        }
+        /* varied positions */
+        .floating-icon:nth-child(1) { top: 18%; left: 5%; font-size: 2.8rem; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 25%; right: 8%; font-size: 3.2rem; animation-delay: 1s; }
+        .floating-icon:nth-child(3) { top: 50%; left: 3%; font-size: 2.5rem; animation-delay: 2s; }
+        .floating-icon:nth-child(4) { top: 55%; right: 5%; font-size: 3rem; animation-delay: 3s; }
+        .floating-icon:nth-child(5) { bottom: 25%; left: 10%; font-size: 2.8rem; animation-delay: 4s; }
+        .floating-icon:nth-child(6) { bottom: 30%; right: 12%; font-size: 3.5rem; animation-delay: 5s; }
+        .floating-icon:nth-child(7) { top: 70%; left: 40%; font-size: 2.6rem; animation-delay: 1.5s; }
+        .floating-icon:nth-child(8) { bottom: 10%; right: 35%; font-size: 3.2rem; animation-delay: 2.5s; }
+        .floating-icon:nth-child(9) { top: 35%; left: 35%; font-size: 2.9rem; animation-delay: 3.5s; }
+        .floating-icon:nth-child(10){ top: 60%; right: 25%; font-size: 2.7rem; animation-delay: 4.5s; }
+        .floating-icon:nth-child(11){ bottom: 50%; left: 20%; font-size: 3.1rem; animation-delay: 5.5s; }
+        .floating-icon:nth-child(12){ top: 45%; right: 18%; font-size: 2.8rem; animation-delay: 6s; }
+        .floating-icon:nth-child(13){ top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; animation-delay: .5s; }
+
+        #chat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--krishi-green-medium), var(--krishi-yellow));
+        }
+
+        .message-wrapper {
+            margin: 15px 0;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .user-wrapper {
+            justify-content: flex-end;
+        }
+
+        .bot-wrapper {
+            justify-content: flex-start;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            position: relative;
+            animation: messageSlide 0.3s ease-out;
+            font-size: 0.95rem;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-msg {
+            background: linear-gradient(135deg, var(--krishi-green-light), var(--krishi-green-medium));
+            color: white;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+
+        .bot-msg {
+            background: white;
+            color: var(--text-dark);
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--krishi-green-medium);
+        }
+
+        .bot-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--krishi-green-medium), var(--krishi-green-dark));
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--krishi-yellow), var(--krishi-green-light));
+            border-radius: 50%;
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--krishi-green-dark);
+            font-size: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .timestamp {
+            font-size: 0.75em;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+            color: var(--text-medium);
+        }
+
+        .user-wrapper .timestamp {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        #input-area {
+            background: white;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        #user-input {
+            flex: 1;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-dark);
+            resize: none; /* Prevent vertical resize */
+            min-height: 50px; /* Ensure consistent height */
+            overflow-y: hidden; /* Hide scrollbar until needed */
+        }
+
+        #user-input:focus {
+            border-color: var(--krishi-green-medium);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            outline: none;
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, var(--krishi-green-medium), var(--krishi-green-dark));
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--shadow-medium);
+            background: linear-gradient(135deg, var(--krishi-green-light), var(--krishi-green-medium));
+        }
+
+        .btn-send:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px var(--shadow-light);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, var(--krishi-red), #ec7063);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #ec7063, var(--krishi-red));
+            box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-cancel:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .typing-indicator-message {
+            padding: 10px 20px;
+            background: white;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 10px 0;
+            max-width: 100px;
+            border-left: 4px solid var(--krishi-green-medium);
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--krishi-green-medium);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .upload-status {
+            background: rgba(76, 175, 80, 0.05);
+            border: 1px solid var(--krishi-green-medium);
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            color: var(--krishi-green-dark);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-status {
+            background: rgba(244, 67, 54, 0.05);
+            border: 1px solid var(--krishi-red);
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            color: var(--krishi-red);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .quick-action-btn {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.85em;
+            color: var(--krishi-green-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quick-action-btn:hover {
+            background: var(--krishi-green-medium);
+            color: white;
+            border-color: var(--krishi-green-medium);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px var(--shadow-light);
+        }
+
+        .progress-bar-container {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 10px;
+            height: 6px;
+            margin: 10px 0;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--krishi-green-medium), var(--krishi-yellow));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .message-rich {
+            white-space: pre-line;
+            line-height: 1.5;
+        }
+
+        .message-rich strong {
+            color: var(--krishi-green-dark);
+        }
+
+        .message-rich em {
+            color: var(--krishi-orange);
+        }
+
+        .message-rich code {
+            background: rgba(76, 175, 80, 0.08);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: var(--krishi-green-dark);
+        }
+
+        /* Scrollbar Styling */
+        #chat-box::-webkit-scrollbar {
+            width: 8px;
+        }
+        #chat-box::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        #chat-box::-webkit-scrollbar-thumb {
+            background: var(--krishi-green-medium);
+            border-radius: 10px;
+        }
+        #chat-box::-webkit-scrollbar-thumb:hover {
+            background: var(--krishi-green-dark);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #chat-container {
+                margin: 10px;
+                height: calc(100vh - 20px);
+                border-radius: 15px;
+            }
+            .message {
+                max-width: 90%;
+            }
+            #input-area {
+                padding: 15px;
+            }
+            #user-input {
+                font-size: 15px;
+                padding: 10px 15px;
+            }
+            #chat-header h4 {
+                font-size: 1.5rem;
+                gap: 10px;
+            }
+            #chat-header h4 i {
+                font-size: 1.8rem;
+            }
+            #chat-header .subtitle {
+                position: static;
+                transform: none;
+                margin-top: 5px;
+            }
+            #status-indicator {
+                top: 15px;
+                right: 15px;
+            }
+            .btn-send {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+            .btn-cancel {
+                width: 40px;
+                height: 40px;
+                font-size: 12px;
+            }
+            .quick-action-btn {
+                padding: 6px 12px;
+                font-size: 0.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #chat-container {
+                border-radius: 10px;
+            }
+            #chat-header {
+                padding: 15px;
+            }
+            #chat-header h4 {
+                font-size: 1.3rem;
+            }
+            #chat-header h4 i {
+                font-size: 1.5rem;
+            }
+            #chat-box {
+                padding: 15px;
+            }
+            .message {
+                font-size: 0.9rem;
+                padding: 10px 15px;
+            }
+            .bot-avatar, .user-avatar {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+            }
+            #input-area {
+                padding: 10px;
+            }
+            #user-input {
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+            .btn-send {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            .btn-cancel {
+                width: 35px;
+                height: 35px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="chat-container">
+        <!-- Header -->
+        <div id="chat-header">
+            <div id="status-indicator" title="AI Assistant is Online"></div>
+            <h4><i class="fas fa-robot"></i> Kira</h4>
+            <div class="subtitle">Smart equipment registration made easy</div>
+        </div>
+        <!-- Chat Messages -->
+        <div id="chat-box">
+            <div class="floating-elements" aria-hidden="true">
+                <i class="fas fa-comments floating-icon"></i>
+                <i class="fas fa-comment-dots floating-icon"></i>
+                <i class="fas fa-headset floating-icon"></i>
+                <i class="fas fa-user-headset floating-icon"></i>
+                <i class="fas fa-message floating-icon"></i>
+                <i class="fas fa-comment-alt floating-icon"></i>
+                <i class="fas fa-tractor floating-icon"></i>
+                <i class="fas fa-leaf floating-icon"></i>
+                <i class="fas fa-seedling floating-icon"></i>
+                <i class="fas fa-circle-info floating-icon"></i>
+                <i class="fas fa-thumbs-up floating-icon"></i>
+                <i class="fas fa-paper-plane floating-icon"></i>
+                <i class="fas fa-tractor floating-icon"></i>
+            </div>
+        </div>
+        <!-- File Inputs (Hidden) -->
+        <input type="file" id="ownership-proof" accept=".pdf,image/*" hidden>
+        <input type="file" id="equipment-images" accept="image/*" multiple hidden>
+        <!-- Input Area -->
+        <div id="input-area">
+            <input type="text" id="user-input" 
+                   placeholder="Type your message... (e.g., 'add equipment', 'edit equipment', 'delete equipment')"
+                   autocomplete="off">
+            <button class="btn-send" onclick="sendMessage()" title="Send message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+            <button class="btn-cancel" onclick="cancelProcess()" title="Cancel process">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const username = "{{ username|default:'User' }}";
+        let isProcessing = false;
+        let chatProgress = 0;
+        const maxProgress = 12; // Total steps in registration
+
+        class ChatManager {
+            constructor() {
+                this.messageId = 0;
+                this.initialize();
+            }
+            initialize() {
+                this.showGreeting();
+                this.checkSession();
+                this.setupEventListeners();
+            }
+            showGreeting() {
+                const greeting = this.getGreeting();
+                this.addBotMessage(`${greeting}, ${username}! 👋`);
+                setTimeout(() => {
+                    this.addBotMessage("I'm Kira, your assistant for equipment registration. I can help you:");
+                    setTimeout(() => {
+                        this.showQuickActions([
+                            "Add Equipment",
+                            "Register Machine",
+                            "Upload Equipment",
+                            "Delete Equipment", // Deletion feature
+                            "Edit Equipment", // New: Edit feature
+                            "Help"
+                        ]);
+                    }, 800);
+                }, 1000);
+            }
+            getGreeting() {
+                const hour = new Date().getHours();
+                if (hour < 12) return "Good morning";
+                else if (hour < 18) return "Good afternoon";
+                else return "Good evening";
+            }
+            setupEventListeners() {
+                $("#user-input").on("keypress", (e) => {
+                    if (e.which === 13 && !isProcessing) {
+                        this.sendMessage();
+                    }
+                });
+                $("#user-input").on("input", function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                });
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible') {
+                        this.checkSession();
+                    }
+                });
+                window.addEventListener('beforeunload', (e) => {
+                    if (chatProgress > 0) {
+                        e.preventDefault();
+                        e.returnValue = 'You have an incomplete equipment registration. Are you sure you want to leave?';
+                        return e.returnValue;
+                    }
+                });
+            }
+            addUserMessage(text) {
+                const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                const messageHtml = `
+                    <div class="message-wrapper user-wrapper">
+                        <div class="message user-msg">
+                            <div class="message-rich">${this.escapeHtml(text)}</div>
+                            <div class="timestamp">${timestamp}</div>
+                        </div>
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                `;
+                $("#chat-box").append(messageHtml);
+                this.scrollToBottom();
+            }
+
+            addTypingIndicatorMessage() {
+                const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                const typingHtml = `
+                    <div class="message-wrapper bot-wrapper" id="typing-message">
+                        <div class="bot-avatar" title="Kira">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message bot-msg typing-indicator-message">
+                            <div class="typing-dots">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                            <div class="timestamp">${timestamp}</div>
+                        </div>
+                    </div>
+                `;
+                $("#chat-box").append(typingHtml);
+                this.scrollToBottom();
+            }
+
+            removeTypingIndicatorMessage() {
+                $("#typing-message").remove();
+            }
+
+            addBotMessage(text) {
+                this.addTypingIndicatorMessage(); // Show typing indicator as a message
+                setTimeout(() => {
+                    this.removeTypingIndicatorMessage(); // Remove typing indicator
+                    this.renderBotMessage(text); // Render actual message
+                }, 1000 + Math.random() * 1000);
+            }
+
+            renderBotMessage(text) {
+                const timestamp = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                let messageHtml = `
+                    <div class="message-wrapper bot-wrapper">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message bot-msg">
+                            <div class="message-rich">${this.formatBotMessage(text)}</div>
+                            <div class="timestamp">${timestamp}</div>
+                `;
+                const lower = text.toLowerCase();
+                if (lower.includes('upload equipment images') || lower.includes('now upload equipment images')) {
+                    messageHtml += `
+                        <div class="quick-actions" style="margin-top: 10px;">
+                            <button class="quick-action-btn" onclick="document.getElementById('equipment-images').click()">📸 Upload Images</button>
+                        </div>
+                    `;
+                }
+                if (lower.includes('type "more" to upload additional images') ||
+                    lower.includes('type "done" to proceed')) {
+                    messageHtml += `
+                        <div class="quick-actions" style="margin-top: 10px;">
+                            <button class="quick-action-btn" onclick="document.getElementById('equipment-images').click()">📸 Upload More</button>
+                            <button class="quick-action-btn" onclick="chatManager.selectQuickAction('done')">✅ Done</button>
+                        </div>
+                    `;
+                }
+                messageHtml += `
+                        </div>
+                    </div>
+                `;
+                $("#chat-box").append(messageHtml);
+                this.scrollToBottom();
+            }
+            formatBotMessage(text) {
+                return text
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/\`\`\`(.*?)\`\`\`/gs, '<code>$1</code>')
+                    .replace(/`(.*?)`/g, '<code>$1</code>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/✅|❌|📋|🏗️|🏭|🔧|⚙️|📝|💰|💵|📅|📄|📸|🎉|📧|📱|💡|🗑️/g, '<span style="font-size: 1.2em;">$&</span>');
+            }
+            showQuickActions(actions) {
+                const actionsHtml = actions.map(action =>
+                    `<button class="quick-action-btn" onclick="chatManager.selectQuickAction('${action}')">${action}</button>`
+                ).join('');
+                const messageHtml = `
+                    <div class="message-wrapper bot-wrapper">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message bot-msg">
+                            <div>Quick actions:</div>
+                            <div class="quick-actions">${actionsHtml}</div>
+                        </div>
+                    </div>
+                `;
+                $("#chat-box").append(messageHtml);
+                this.scrollToBottom();
+            }
+            selectQuickAction(action) {
+                $("#user-input").val(action);
+                this.sendMessage();
+            }
+            showUploadStatus(message, isError = false) {
+                const statusClass = isError ? 'error-status' : 'upload-status';
+                const icon = isError ? '❌' : '✅';
+                const statusHtml = `
+                    <div class="message-wrapper bot-wrapper">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message bot-msg">
+                            <div class="${statusClass}">
+                                ${icon} ${message}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $("#chat-box").append(statusHtml);
+                this.scrollToBottom();
+            }
+            updateProgress(step) {
+                chatProgress = step;
+                const progressPercent = (step / maxProgress) * 100;
+                $(".progress-bar").css("width", progressPercent + "%");
+            }
+            sendMessage() {
+                const message = $("#user-input").val().trim();
+                if (!message || isProcessing) return;
+                isProcessing = true;
+                this.addUserMessage(message);
+                $("#user-input").val("").css('height', 'auto');
+                const lowerMessage = message.toLowerCase();
+                if (['cancel', 'stop', 'quit', 'exit', 'end', 'abort'].includes(lowerMessage)) {
+                    this.handleCancel();
+                    return;
+                }
+                $.post("/chatbot/", { message: message })
+                    .done((data) => {
+                        this.handleResponse(data, message);
+                    })
+                    .fail(() => {
+                        this.addBotMessage("❌ Connection error. Please check your internet and try again.", false);
+                        isProcessing = false;
+                    });
+            }
+            handleResponse(data, originalMessage) {
+                isProcessing = false;
+                this.addBotMessage(data.response);
+                const response = data.response.toLowerCase();
+                const originalLower = originalMessage.toLowerCase();
+                setTimeout(() => {
+                    if (response.includes("upload ownership proof")) {
+                        document.getElementById('ownership-proof').click();
+                    } else if (response.includes("upload equipment images") || response.includes("now upload equipment images")) {
+                        document.getElementById('equipment-images').click();
+                    }
+                }, 1000);
+                this.updateProgressFromResponse(response);
+            }
+            updateProgressFromResponse(response) {
+                if (response.includes("equipment name")) this.updateProgress(1);
+                else if (response.includes("brand")) this.updateProgress(2);
+                else if (response.includes("model")) this.updateProgress(3);
+                else if (response.includes("condition")) this.updateProgress(4);
+                else if (response.includes("description")) this.updateProgress(5);
+                else if (response.includes("rent") || response.includes("sell")) this.updateProgress(6);
+                else if (response.includes("price")) this.updateProgress(7);
+                else if (response.includes("date")) this.updateProgress(8);
+                else if (response.includes("ownership proof")) this.updateProgress(9);
+                else if (response.includes("equipment images")) this.updateProgress(10);
+                else if (response.includes("confirmation")) this.updateProgress(11);
+                else if (response.includes("success")) this.updateProgress(12);
+                else if (response.includes("to delete equipment, please provide its equipment code")) this.updateProgress(1); // Reset progress for deletion flow
+                else if (response.includes("are you sure you want to delete")) this.updateProgress(2); // Deletion confirmation step
+                else if (response.includes("successfully deleted")) this.updateProgress(0); // Deletion complete
+            }
+            handleCancel() {
+                $.post("/chatbot/", { message: "cancel_process" })
+                    .done((data) => {
+                        this.addBotMessage(data.response);
+                        this.updateProgress(0);
+                        isProcessing = false;
+                    });
+            }
+            checkSession() {
+                $.post("/chatbot/", { message: "check_session" })
+                    .done((data) => {
+                        if (data.has_ongoing_session) {
+                            this.addBotMessage("I noticed you have an incomplete equipment registration. Would you like to:", false);
+                            this.showQuickActions(["Resume", "Restart"]);
+                        }
+                    });
+            }
+            scrollToBottom() {
+                const chatBox = $("#chat-box")[0];
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+        $("#ownership-proof").on("change", function () {
+            const file = this.files[0];
+            if (!file) return;
+            chatManager.showUploadStatus("Uploading ownership proof...");
+            const formData = new FormData();
+            formData.append("file", file);
+            // Attempt to open equipment images picker immediately within the same user gesture
+            // Some browsers only allow programmatic file dialogs during a direct user interaction
+            try { document.getElementById('equipment-images').click(); } catch(e) {}
+            $.ajax({
+                url: "/upload_file/",
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    chatManager.showUploadStatus(data.response);
+                    // Fallback: if browser blocked earlier click, try again now and show a visible button
+                    if (data && data.next_step === 'equipment_images') {
+                        try { document.getElementById('equipment-images').click(); } catch(e) {}
+                        // Also add a bot message that renders an Upload Images quick-action button
+                        chatManager.addBotMessage('Now upload equipment images');
+                    }
+                },
+                error: function() {
+                    chatManager.showUploadStatus("Error uploading ownership proof. Please try again.", true);
+                }
+            });
+            this.value = '';
+        });
+        $("#equipment-images").on("change", function () {
+            const files = this.files;
+            if (files.length === 0) return;
+            chatManager.showUploadStatus(`Uploading ${files.length} image(s)...`);
+            let uploadCount = 0;
+            const totalFiles = files.length;
+            Array.from(files).forEach(function(file, index) {
+                const formData = new FormData();
+                formData.append("file", file);
+                $.ajax({
+                    url: "/upload_file/",
+                    type: "POST",
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        uploadCount++;
+                        chatManager.showUploadStatus(`${file.name}: ${data.response}`);
+                        if (uploadCount === totalFiles) {
+                            setTimeout(() => {
+                                chatManager.addBotMessage('All images uploaded successfully! Type "done" to proceed or "more" to upload additional photos.');
+                                // Also render explicit action buttons immediately for reliability
+                                const actionsHtml = `
+                                    <div class="message-wrapper bot-wrapper">
+                                      <div class="bot-avatar" title="Kira"><i class="fas fa-robot"></i></div>
+                                      <div class="message bot-msg">
+                                        <div class="quick-actions" style="margin-top: 10px;">
+                                          <button class="quick-action-btn" onclick="document.getElementById('equipment-images').click()">📸 Upload More</button>
+                                          <button class="quick-action-btn" onclick="chatManager.selectQuickAction('done')">✅ Done</button>
+                                        </div>
+                                      </div>
+                                    </div>`;
+                                $("#chat-box").append(actionsHtml);
+                                chatManager.scrollToBottom();
+                            }, 500);
+                        }
+                    },
+                    error: function() {
+                        uploadCount++;
+                        chatManager.showUploadStatus(`Error uploading ${file.name}. Please try again.`, true);
+                    }
+                });
+            });
+            this.value = '';
+        });
+        function sendMessage() {
+            chatManager.sendMessage();
+        }
+        function cancelProcess() {
+            if (chatProgress > 0) {
+                if (confirm("Are you sure you want to cancel the current process? All data will be lost.")) {
+                    chatManager.handleCancel();
+                }
+            } else {
+                chatManager.addBotMessage("No active process to cancel. Say 'add equipment' to start registration!", false);
+            }
+        }
+        let chatManager;
+        $(document).ready(function () {
+            chatManager = new ChatManager();
+        });
+    </script>
+</body>
+</html>

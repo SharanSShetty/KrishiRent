@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>New Equipment Request</title>
+</head>
+<body>
+    <h2>New Equipment Request</h2>
+
+    <p><strong>Buyer Name:</strong> {{ buyer.name }}</p>
+    <p><strong>Buyer Email:</strong> {{ buyer.email }}</p>
+
+
+    <p><strong>Equipment Name:</strong> {{ equipment.name }}</p>
+    <p><strong>Equipment Code:</strong> {{ equipment.equipment_code }}</p>
+    <p><strong>Request Type:</strong> {{ request_type|title }}</p>
+    <p><strong>Request Time:</strong> {{ timestamp }}</p>
+
+    <p>Please log in to the dashboard to approve or reject this request.</p>
+
+    <br>
+    <p>Thank you,<br>KrishiRent System</p>
+</body>
+</html>

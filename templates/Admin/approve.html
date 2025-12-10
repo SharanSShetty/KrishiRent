@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Equipment Approval - KrishiRent</title>
+    <link rel="icon" href="/media/fav.png" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8faf7;
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 195, 74, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(76, 175, 80, 0.02) 0%, rgba(205, 220, 57, 0.02) 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234CAF50' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom Modal Styles */
+        .custom-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .custom-modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .custom-modal-buttons {
+            margin-top: 20px;
+        }
+
+        .custom-modal-buttons button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .custom-modal-buttons .confirm {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .custom-modal-buttons .cancel {
+            background-color: #f44336;
+            color: white;
+        }
+
+        /* Header Section */
+        .admin-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px 0;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+        }
+        .admin-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: fadeInLeft 1s ease-out 0.3s both;
+        }
+        .header-title i {
+            font-size: 3rem;
+            color: #CDDC39;
+            animation: bounce 2s infinite;
+        }
+        .header-title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .header-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin: 5px 0 0 0;
+        }
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            animation: fadeInRight 1s ease-out 0.3s both;
+        }
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #CDDC39;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        /* Filter Section */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .filter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+        }
+        .filter-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .filter-group label {
+            color: #4CAF50;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        /* Table Container */
+        .table-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        .table-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 70vh;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        thead {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        thead th {
+            padding: 20px 15px;
+            font-weight: 600;
+            text-align: left;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+        }
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.1);
+        }
+        tbody tr:hover {
+            background: rgba(76, 175, 80, 0.05);
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
+        }
+        tbody td {
+            padding: 20px 15px;
+            vertical-align: top;
+            border-right: 1px solid rgba(76, 175, 80, 0.05);
+        }
+        tbody td:last-child {
+            border-right: none;
+        }
+        /* Equipment Code Styling */
+        .equipment-code {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+        /* Seller Info */
+        .seller-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .seller-name {
+            font-weight: 600;
+            color: #4CAF50;
+            font-size: 15px;
+        }
+        .seller-email {
+            color: #666;
+            font-size: 13px;
+        }
+        /* Equipment Details */
+        .equipment-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .equipment-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 15px;
+        }
+        .equipment-meta {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .equipment-description {
+            color: #888;
+            font-size: 12px;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        /* Condition Badge */
+        .condition-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .condition-new {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .condition-good {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+        }
+        .condition-used {
+            background: linear-gradient(135deg, #9E9E9E, #757575);
+            color: white;
+        }
+        /* Availability Info */
+        .availability-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .availability-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .availability-rent {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+        .availability-purchase {
+            background: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+            border: 1px solid rgba(255, 152, 0, 0.2);
+        }
+        /* Image Gallery */
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 200px;
+        }
+        .thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .thumbnail:hover {
+            transform: scale(1.1);
+            border-color: #4CAF50;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        /* Proof Document */
+        .proof-document {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(33, 150, 243, 0.1);
+            border: 1px solid rgba(33, 150, 243, 0.2);
+            border-radius: 8px;
+            color: #2196F3;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .proof-document:hover {
+            background: rgba(33, 150, 243, 0.2);
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: #1976D2;
+        }
+        .proof-document i {
+            font-size: 16px;
+        }
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 120px;
+        }
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn-approve {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .btn-approve:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        .btn-reject {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+        .btn-reject:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            color: #666;
+        }
+        .empty-state i {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        .empty-state h3 {
+            color: #4CAF50;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .empty-state p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        /* Image Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        .modal-image {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .header-content {
+                padding: 0 20px;
+            }
+            .table-wrapper {
+                font-size: 13px;
+            }
+            thead th,
+            tbody td {
+                padding: 15px 10px;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-title h1 {
+                font-size: 2rem;
+            }
+            .header-stats {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .table-wrapper {
+                font-size: 12px;
+            }
+            .thumbnail {
+                width: 50px;
+                height: 50px;
+            }
+            .action-buttons {
+                min-width: 100px;
+            }
+            .btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 10px;
+            }
+            .header-content {
+                padding: 0 15px;
+            }
+            .filter-section,
+            .table-container {
+                margin: 0 -5px;
+                border-radius: 15px;
+            }
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+            .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="header-content">
+            <div class="header-title">
+                <i class="fas fa-tractor"></i>
+                <div>
+                    <h1>KrishiRent Admin</h1>
+                    <p>Equipment Approval Dashboard</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-number">{{ equipments|length }}</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                {% comment %} <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Today</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">This Week</div>
+                </div> {% endcomment %}
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="conditionFilter">
+                        <i class="fas fa-filter"></i>
+                        Condition:
+                    </label>
+                    <select id="conditionFilter" onchange="filterTable()">
+                        <option value="">All Conditions</option>
+                        <option value="New">New</option>
+                        {% comment %} <option value="Good">Good</option> {% endcomment %}
+                        <option value="Used">Used</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="availabilityFilter">
+                        <i class="fas fa-tags"></i>
+                        Availability:
+                    </label>
+                    <select id="availabilityFilter" onchange="filterTable()">
+                        <option value="">All Types</option>
+                        <option value="rent">For Rent</option>
+                        <option value="purchase">For Purchase</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchFilter">
+                        <i class="fas fa-search"></i>
+                        Search:
+                    </label>
+                    <input type="text" id="searchFilter" placeholder="Search equipment, seller..." onkeyup="filterTable()">
+                </div>
+            </div>
+        </div>
+        <!-- Table Container -->
+        <div class="table-container">
+            {% if equipments %}
+                <div class="table-wrapper">
+                    <table id="equipmentTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-barcode"></i> Code</th>
+                                <th><i class="fas fa-user"></i> Seller</th>
+                                <th><i class="fas fa-phone"></i> Contact</th>
+                                <th><i class="fas fa-map-marker-alt"></i> Location</th>
+                                <th><i class="fas fa-cogs"></i> Equipment</th>
+                                <th><i class="fas fa-star"></i> Condition</th>
+                                <th><i class="fas fa-tags"></i> Availability</th>
+                                <th><i class="fas fa-images"></i> Images</th>
+                                <th><i class="fas fa-certificate"></i> Proof</th>
+                                <th><i class="fas fa-tools"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for eq in equipments %}
+                                <tr data-condition="{{ eq.condition }}" data-availability="{% if eq.is_for_rent %}rent{% endif %}{% if eq.is_for_purchase %} purchase{% endif %}" data-search="{{ eq.name|lower }} {{ eq.brand|lower }} {{ eq.model|lower }} {{ eq.seller.username|lower }} {{ eq.seller.email|lower }}">
+                                    <td>
+                                        <span class="equipment-code">{{ eq.equipment_code }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="seller-info">
+                                            <div class="seller-name">{{ eq.seller.username }}</div>
+                                            <div class="seller-email">{{ eq.seller.email }}</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                                            <div style="display: flex; align-items: center; gap: 5px;">
+                                                <i class="fas fa-phone" style="color: #4CAF50; font-size: 12px;"></i>
+                                                <span style="font-size: 13px;">{{ eq.seller.phone|default:"Not provided" }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="max-width: 150px; font-size: 13px; color: #666; line-height: 1.4;">
+                                            {{ eq.seller.location|default:"Not provided"|truncatechars:50 }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="equipment-details">
+                                            <div class="equipment-name">{{ eq.name }}</div>
+                                            <div class="equipment-meta">
+                                                <strong>Brand:</strong> {{ eq.brand }}<br>
+                                                <strong>Model:</strong> {{ eq.model }}
+                                            </div>
+                                            <div class="equipment-description">{{ eq.description|truncatechars:80 }}</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="condition-badge condition-{{ eq.condition|lower }}">
+                                            {{ eq.condition }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="availability-info">
+                                            {% if eq.is_for_rent %}
+                                                <div class="availability-item availability-rent">
+                                                    <i class="fas fa-calendar-alt"></i>
+                                                    Rent: ₹{{ eq.rent_price_per_day }}/day
+                                                </div>
+                                            {% endif %}
+                                            {% if eq.is_for_purchase %}
+                                                <div class="availability-item availability-purchase">
+                                                    <i class="fas fa-shopping-cart"></i>
+                                                    Buy: ₹{{ eq.purchase_price }}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="image-gallery">
+                                            {% for img in eq.images.all %}
+                                                <img src="{{ img.image.url }}" class="thumbnail" onclick="openImageModal('{{ img.image.url }}', '{{ eq.name }}')" alt="Equipment Image">
+                                            {% empty %}
+                                                <span style="color: #999; font-size: 12px; font-style: italic;">No images</span>
+                                            {% endfor %}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if eq.ownership_proof %}
+                                            {% if ".pdf" in eq.ownership_proof.url %}
+                                                <a href="{{ eq.ownership_proof.url }}" target="_blank" class="proof-document">
+                                                    <i class="fas fa-file-pdf"></i>
+                                                    <span>View PDF</span>
+                                                </a>
+                                            {% else %}
+                                                <img src="{{ eq.ownership_proof.url }}" class="thumbnail" onclick="openImageModal('{{ eq.ownership_proof.url }}', 'Ownership Proof')" alt="Ownership Proof">
+                                            {% endif %}
+                                        {% else %}
+                                            <span style="color: #999; font-size: 12px; font-style: italic;">No proof</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a href="{% url 'approve_equipment' eq.id %}" class="btn btn-approve" onclick="return confirmAction(event, 'approve', '{{ eq.name }}')">
+                                                <i class="fas fa-check"></i>
+                                                Approve
+                                            </a>
+                                            <a href="{% url 'reject_equipment' eq.id %}" class="btn btn-reject" onclick="return confirmAction(event, 'reject', '{{ eq.name }}')">
+                                                <i class="fas fa-times"></i>
+                                                Reject
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>No Pending Requests</h3>
+                    <p>All equipment submissions have been processed.<br>New requests will appear here for your review.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Equipment Image</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" class="modal-image" alt="">
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="custom-modal">
+        <div class="custom-modal-content">
+            <h3 id="customModalTitle">Confirm Action</h3>
+            <p id="customModalMessage">Are you sure you want to perform this action?</p>
+            <div class="custom-modal-buttons">
+                <button class="confirm" id="confirmAction">Yes</button>
+                <button class="cancel" id="cancelAction">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        function filterTable() {
+            const conditionFilter = document.getElementById('conditionFilter').value.toLowerCase();
+            const availabilityFilter = document.getElementById('availabilityFilter').value.toLowerCase();
+            const searchFilter = document.getElementById('searchFilter').value.toLowerCase();
+            const table = document.getElementById('equipmentTable');
+            const rows = table.getElementsByTagName('tr');
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const condition = row.getAttribute('data-condition').toLowerCase();
+                const availability = row.getAttribute('data-availability').toLowerCase();
+                const searchText = row.getAttribute('data-search').toLowerCase();
+                let showRow = true;
+                // Filter by condition
+                if (conditionFilter && condition !== conditionFilter) {
+                    showRow = false;
+                }
+                // Filter by availability
+                if (availabilityFilter && !availability.includes(availabilityFilter)) {
+                    showRow = false;
+                }
+                // Filter by search text
+                if (searchFilter && !searchText.includes(searchFilter)) {
+                    showRow = false;
+                }
+                row.style.display = showRow ? '' : 'none';
+            }
+        }
+
+        // Modal functionality
+        function openImageModal(imageSrc, title) {
+            document.getElementById('modalImage').src = imageSrc;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('imageModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Function to show custom modal
+        function showCustomModal(title, message, onConfirm) {
+            const modal = document.getElementById('customModal');
+            const modalTitle = document.getElementById('customModalTitle');
+            const modalMessage = document.getElementById('customModalMessage');
+            const confirmButton = document.getElementById('confirmAction');
+
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            modal.style.display = 'block';
+
+            confirmButton.onclick = function() {
+                modal.style.display = 'none';
+                onConfirm();
+            };
+
+            document.getElementById('cancelAction').onclick = function() {
+                modal.style.display = 'none';
+            };
+        }
+
+        // Confirmation dialogs using custom modal
+        function confirmAction(event, action, equipmentName) {
+            event.preventDefault();
+            const actionText = action === 'approve' ? 'approve' : 'reject and delete';
+            const message = `Are you sure you want to ${actionText} "${equipmentName}"?`;
+
+            showCustomModal('Confirm Action', message, function() {
+                window.location.href = event.target.href;
+            });
+
+            return false; // Prevent default action
+        }
+
+        // Add event listeners to action buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to table rows
+            const tableRows = document.querySelectorAll('tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.01)';
+                });
+
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Add smooth scrolling to table
+            const tableWrapper = document.querySelector('.table-wrapper');
+            if (tableWrapper) {
+                tableWrapper.style.scrollBehavior = 'smooth';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Request Approved</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style type="text/css">
+  /* Client-specific Styles */
+  #outlook a {
+    padding: 0;
+  } /* Force Outlook to provide a "view in browser" message */
+  .ReadMsgBody {
+    width: 100%;
+  }
+  .ExternalClass {
+    width: 100%;
+  } /* Force Hotmail to display emails at full width */
+  .ExternalClass,
+  .ExternalClass p,
+  .ExternalClass span,
+  .ExternalClass font,
+  .ExternalClass td,
+  .ExternalClass div {
+    line-height: 100%;
+  } /* Force Hotmail to display normal line spacing */
+  body,
+  table,
+  td,
+  a {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  } /* Prevent WebKit and Windows mobile from changing text size */
+  table,
+  td {
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+  } /* Remove spacing between tables in Outlook 2007 and up */
+  img {
+    -ms-interpolation-mode: bicubic;
+  } /* Allow smoother rendering of resized images in Internet Explorer */
+
+  /* Reset Styles */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100% !important;
+    width: 100% !important;
+  }
+  img {
+    border: 0;
+    height: auto;
+    line-height: 100%;
+    outline: none;
+    text-decoration: none;
+  }
+  table {
+    border-collapse: collapse !important;
+  }
+
+  /* iOS Styles */
+  .appleLinks a {
+    color: #333333;
+    text-decoration: none;
+  }
+
+  /* General Styles */
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333333;
+    line-height: 1.6;
+  }
+  .main-wrapper {
+    padding: 20px 0;
+  }
+  .container {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  .content-area {
+    padding: 0 20px;
+  }
+  h2 {
+    color: #2a9d8f; /* A pleasant green/teal */
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+  .equipment-name {
+    color: #e76f51; /* A warm orange/red for emphasis */
+  }
+  .approved-status {
+    color: #2a9d8f; /* Green for approved status */
+  }
+  .footer-wrapper {
+    padding: 20px 0 0 0;
+  }
+  .footer {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #777777;
+    border-top: 1px solid #eeeeee;
+    padding-top: 20px;
+  }
+  .footer p {
+    font-size: 14px;
+    color: #777777;
+    margin-bottom: 0; /* Remove default paragraph margin for footer */
+  }
+</style>
+</head>
+<body>
+<table border="0" cellpadding="0" cellspacing="0" width="100%" class="main-wrapper">
+  <tr>
+    <td align="center">
+      <table border="0" cellpadding="0" cellspacing="0" width="600" class="container">
+        <tr>
+          <td class="content-area">
+            <h2>Hello {{ name }},</h2>
+            <p>Your request to {{ request_type }} the equipment <strong class="equipment-name">{{ equipment_name }}</strong> has been <strong class="approved-status">approved</strong>.</p>
+            <p>Please proceed to pay the deposit amount and mark the dates from when you want to rent the equipment till when you need it.</p>
+            <p>Thank you,<br>Equipment Rental Team</p>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" class="footer-wrapper">
+            <table border="0" cellpadding="0" cellspacing="0" width="100%" class="footer">
+              <tr>
+                <td align="center">
+                  <p>&copy; 2025 krishiRent Team. All rights reserved.</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

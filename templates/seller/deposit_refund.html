@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Deposit Refund Summary</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background:#f7f9fc; color:#333; }
+    .container { max-width:640px; margin:20px auto; background:#ffffff; border-radius:10px; padding:24px; border:1px solid #e6eef5; }
+    .header { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .title { font-size:20px; font-weight:700; color:#0b3d91; }
+    .muted { color:#666; font-size:13px; }
+    .section { margin:18px 0; }
+    .badge { display:inline-block; background:#e3f2fd; color:#0b3d91; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+    .row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px dashed #e8eef5; }
+    .row:last-child { border-bottom:none; }
+    .label { color:#607d8b; font-size:13px; }
+    .value { font-weight:700; }
+    .note { background:#fff8e1; border:1px solid #ffe0b2; padding:12px; border-radius:8px; font-size:13px; color:#8d6e63; }
+    .footer { margin-top:24px; font-size:12px; color:#777; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title">Deposit Refund Summary</div>
+      <span class="badge">KrishiRent</span>
+    </div>
+
+    <p>Hi {{ name|default:"Buyer" }},</p>
+    <p>We have processed the return for the equipment <strong>{{ equipment_name }}</strong>.</p>
+
+    <div class="section">
+      <div class="row">
+        <div class="label">Rental Period</div>
+        <div class="value">{{ from_date }} → {{ to_date }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Returned On</div>
+        <div class="value">{{ returned_at }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Late Days</div>
+        <div class="value">{{ late_days }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Fine Per Late Day</div>
+        <div class="value">₹{{ per_day_fine }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Total Fine</div>
+        <div class="value">₹{{ fine_amount }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Deposit Paid</div>
+        <div class="value">₹{{ deposit_amount }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Refund Amount</div>
+        <div class="value">₹{{ refund_amount }}</div>
+      </div>
+    </div>
+
+    <div class="note">
+      If the refund amount is less than the deposit due to late return fines, the deducted amount reflects the late days multiplied by the per-day fine.
+    </div>
+
+    <p class="muted">If you have any questions about this return, feel free to reply to this email.</p>
+
+    <div class="footer">
+      <div>Seller: {{ seller_name }}</div>
+      <div>Email: {{ seller_email }}</div>
+      {% if seller_phone %}<div>Phone: {{ seller_phone }}</div>{% endif %}
+      <div style="margin-top:10px;">Thank you for using KrishiRent.</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/media/fav.png" type="image/png">
+    <title>Seller Management - KrishiRent Admin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8faf7;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 195, 74, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(76, 175, 80, 0.02) 0%, rgba(205, 220, 57, 0.02) 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234CAF50' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header Section */
+        .admin-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px 0;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .admin-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: fadeInLeft 1s ease-out 0.3s both;
+        }
+
+        .header-title i {
+            font-size: 3rem;
+            color: #CDDC39;
+            animation: bounce 2s infinite;
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header-title p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin: 5px 0 0 0;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            animation: fadeInRight 1s ease-out 0.3s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #CDDC39;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            color: #4CAF50;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        /* Card Container */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+
+        /* Seller Card */
+        .seller-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: cardSlideIn 0.6s ease-out;
+        }
+
+        .seller-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+        }
+
+        .seller-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(76, 175, 80, 0.15);
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Seller Header */
+        .seller-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(76, 175, 80, 0.1);
+        }
+
+        .seller-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seller-avatar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .seller-card:hover .seller-avatar::before {
+            left: 100%;
+        }
+
+        .seller-info {
+            flex: 1;
+        }
+
+        .seller-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #4CAF50;
+            margin-bottom: 5px;
+        }
+
+        .seller-email {
+            color: #666;
+            font-size: 0.95rem;
+            word-break: break-all;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-active {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            animation: activePulse 2s infinite;
+        }
+
+        .status-blocked {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            animation: blockedPulse 2s infinite;
+        }
+
+        @keyframes activePulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(76, 175, 80, 0);
+            }
+        }
+
+        @keyframes blockedPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(244, 67, 54, 0);
+            }
+        }
+
+        /* Seller Details */
+        .seller-details {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: rgba(76, 175, 80, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            background: rgba(76, 175, 80, 0.1);
+            transform: translateX(5px);
+        }
+
+        .detail-icon {
+            color: #4CAF50;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #4CAF50;
+            min-width: 80px;
+        }
+
+        .detail-value {
+            color: #666;
+            flex: 1;
+            word-break: break-all;
+        }
+
+        .detail-value.not-available {
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Custom Message Box Styles */
+        .custom-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        .custom-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 0;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header.unblock {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .modal-message {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .seller-email-highlight {
+            color: #4CAF50;
+            font-weight: 600;
+            background: rgba(76, 175, 80, 0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .modal-btn-cancel {
+            background: #f5f5f5;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+
+        .modal-btn-cancel:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-btn-confirm {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .modal-btn-confirm.unblock {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .modal-btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.3);
+        }
+
+        .modal-btn-confirm.unblock:hover {
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Action Button */
+        .action-form {
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-block {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .btn-block:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-unblock {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-unblock:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .action-btn i {
+            font-size: 1.1rem;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 30px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            color: #4CAF50;
+            margin-bottom: 25px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: #4CAF50;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header-content {
+                padding: 0 20px;
+            }
+
+            .card-container {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-title h1 {
+                font-size: 2rem;
+            }
+
+            .header-stats {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .card-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .seller-card {
+                padding: 25px 20px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .modal-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 10px;
+            }
+
+            .header-content {
+                padding: 0 15px;
+            }
+
+            .filter-section {
+                margin: 0 -5px 20px;
+                border-radius: 15px;
+            }
+
+            .seller-card {
+                margin: 0 -5px;
+                border-radius: 15px;
+                padding: 20px 15px;
+            }
+
+            .seller-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .status-badge {
+                position: static;
+                align-self: center;
+                margin-bottom: 15px;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .modal-header {
+                padding: 20px;
+            }
+
+            .modal-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Modal -->
+    <div class="custom-modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalHeader">
+                <i class="fas fa-ban modal-icon" id="modalIcon"></i>
+                <h2 class="modal-title" id="modalTitle">Block Seller</h2>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message" id="modalMessage">
+                    Are you sure you want to block <span class="seller-email-highlight" id="modalSellerEmail"></span>?
+                </p>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button class="modal-btn modal-btn-confirm" id="modalConfirmBtn" onclick="confirmAction()">
+                        <i class="fas fa-ban"></i>
+                        Block Seller
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="header-content">
+            <div class="header-title">
+                <i class="fas fa-users"></i>
+                <div>
+                    <h1>Seller Management</h1>
+                    <p>KrishiRent Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-number">{{ sellers|length }}</div>
+                    <div class="stat-label">Total Sellers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ sellers|length }}</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Blocked</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="statusFilter">
+                        <i class="fas fa-filter"></i>
+                        Status:
+                    </label>
+                    <select id="statusFilter" onchange="filterSellers()">
+                        <option value="">All Sellers</option>
+                        <option value="active">Active Only</option>
+                        <option value="blocked">Blocked Only</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="locationFilter">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Location:
+                    </label>
+                    <select id="locationFilter" onchange="filterSellers()">
+                        <option value="">All Locations</option>
+                        <option value="with-location">With Location</option>
+                        <option value="without-location">Without Location</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchFilter">
+                        <i class="fas fa-search"></i>
+                        Search:
+                    </label>
+                    <input type="text" id="searchFilter" placeholder="Search sellers..." onkeyup="filterSellers()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Cards -->
+        <div class="card-container" id="sellerContainer">
+            {% for seller in sellers %}
+                <div class="seller-card" 
+                     data-status="{% if seller.is_blocked %}blocked{% else %}active{% endif %}"
+                     data-location="{% if seller.location %}with-location{% else %}without-location{% endif %}"
+                     data-search="{{ seller.username|lower }} {{ seller.email|lower }} {{ seller.phone|lower }} {{ seller.location|lower }}">
+                    
+                    <!-- Status Badge -->
+                    <div class="status-badge {% if seller.is_blocked %}status-blocked{% else %}status-active{% endif %}">
+                        <i class="fas {% if seller.is_blocked %}fa-ban{% else %}fa-check-circle{% endif %}"></i>
+                        {% if seller.is_blocked %}Blocked{% else %}Active{% endif %}
+                    </div>
+
+                    <!-- Seller Header -->
+                    <div class="seller-header">
+                        <div class="seller-avatar">
+                            {{ seller.username|default:"U"|slice:":1"|upper }}
+                        </div>
+                        <div class="seller-info">
+                            <div class="seller-name">{{ seller.username|default:"No Username" }}</div>
+                            <div class="seller-email">{{ seller.email }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Seller Details -->
+                    <div class="seller-details">
+                        <div class="detail-item">
+                            <i class="fas fa-phone detail-icon"></i>
+                            <span class="detail-label">Phone:</span>
+                            <span class="detail-value {% if not seller.phone %}not-available{% endif %}">
+                                {{ seller.phone|default:"Not provided" }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt detail-icon"></i>
+                            <span class="detail-label">Location:</span>
+                            <span class="detail-value {% if not seller.location %}not-available{% endif %}">
+                                {{ seller.location|default:"Not provided"|truncatechars:50 }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Action Form -->
+                    <form method="post" action="{% url 'toggle_block' seller.id %}" class="action-form" id="actionForm{{ seller.id }}">
+                        {% csrf_token %}
+                        <button type="button" class="action-btn {% if seller.is_blocked %}btn-unblock{% else %}btn-block{% endif %}"
+                                data-email="{{ seller.email|escapejs }}"
+                                data-username="{{ seller.username|default:'this seller'|escapejs }}"
+                                data-blocking="{% if seller.is_blocked %}false{% else %}true{% endif %}"
+                                data-id="{{ seller.id }}">
+                            <i class="fas {% if seller.is_blocked %}fa-unlock{% else %}fa-ban{% endif %}"></i>
+                            <span>{% if seller.is_blocked %}Unblock Seller{% else %}Block Seller{% endif %}</span>
+                        </button>
+                    </form>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <i class="fas fa-users"></i>
+                    <h3>No Sellers Found</h3>
+                    <p>No sellers have registered on the platform yet.<br>New seller registrations will appear here.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        let currentForm = null;
+
+        // Show custom modal
+        function showModal(email, username, isBlocking, sellerId) {
+            const modal = document.getElementById('confirmModal');
+            const modalHeader = document.getElementById('modalHeader');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalSellerEmail = document.getElementById('modalSellerEmail');
+            const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+
+            // Store the form reference
+            currentForm = document.getElementById(`actionForm${sellerId}`);
+
+            // Configure modal based on action
+            if (isBlocking) {
+                modalHeader.classList.remove('unblock');
+                modalConfirmBtn.classList.remove('unblock');
+                modalIcon.className = 'fas fa-ban modal-icon';
+                modalTitle.textContent = 'Block Seller';
+                modalMessage.innerHTML = `Are you sure you want to block <span class="seller-email-highlight">${email}</span>?`;
+                modalConfirmBtn.innerHTML = '<i class="fas fa-ban"></i>Block Seller';
+            } else {
+                modalHeader.classList.add('unblock');
+                modalConfirmBtn.classList.add('unblock');
+                modalIcon.className = 'fas fa-unlock modal-icon';
+                modalTitle.textContent = 'Unblock Seller';
+                modalMessage.innerHTML = `Are you sure you want to unblock <span class="seller-email-highlight">${email}</span>?`;
+                modalConfirmBtn.innerHTML = '<i class="fas fa-unlock"></i>Unblock Seller';
+            }
+
+            // Show modal
+            modal.classList.add('show');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('show');
+            // Don't reset currentForm here to keep reference for submit
+        }
+
+        // Confirm action
+        function confirmAction() {
+            if (currentForm) {
+                try {
+                    // Close modal first
+                    closeModal();
+                    // Submit the form
+                    currentForm.submit();
+                } catch (error) {
+                    console.error('Error submitting form:', error);
+                    // Fallback: try to find and submit the form again
+                    const forms = document.querySelectorAll('.action-form');
+                    if (forms.length > 0) {
+                        forms[0].submit();
+                    }
+                }
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Filter functionality
+        function filterSellers() {
+            const statusFilter = document.getElementById('statusFilter').value.toLowerCase();
+            const locationFilter = document.getElementById('locationFilter').value.toLowerCase();
+            const searchFilter = document.getElementById('searchFilter').value.toLowerCase();
+            const sellerCards = document.querySelectorAll('.seller-card');
+
+            sellerCards.forEach(card => {
+                const status = card.getAttribute('data-status');
+                const location = card.getAttribute('data-location');
+                const searchText = card.getAttribute('data-search');
+
+                let showCard = true;
+
+                // Filter by status
+                if (statusFilter && status !== statusFilter) {
+                    showCard = false;
+                }
+
+                // Filter by location
+                if (locationFilter && location !== locationFilter) {
+                    showCard = false;
+                }
+
+                // Filter by search text
+                if (searchFilter && !searchText.includes(searchFilter)) {
+                    showCard = false;
+                }
+
+                card.style.display = showCard ? 'block' : 'none';
+            });
+        }
+
+        // Add interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to seller cards
+            const sellerCards = document.querySelectorAll('.seller-card');
+            sellerCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Bind action buttons to open modal using data-* attributes
+            const actionButtons = document.querySelectorAll('.action-form .action-btn');
+            actionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const email = this.getAttribute('data-email');
+                    const username = this.getAttribute('data-username');
+                    const isBlocking = this.getAttribute('data-blocking') === 'true';
+                    const sellerId = this.getAttribute('data-id');
+                    showModal(email, username, isBlocking, sellerId);
+                });
+            });
+
+            // Add click to copy functionality for email addresses
+            const emailElements = document.querySelectorAll('.seller-email');
+            emailElements.forEach(email => {
+                email.style.cursor = 'pointer';
+                email.title = 'Click to copy email address';
+                
+                email.addEventListener('click', function() {
+                    navigator.clipboard.writeText(this.textContent).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = 'Email copied!';
+                        this.style.color = '#4CAF50';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.color = '#666';
+                        }, 2000);
+                    });
+                });
+            });
+
+            // Add staggered animation to cards
+            const cards = document.querySelectorAll('.seller-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Update statistics
+            updateStatistics();
+        });
+
+        // Update statistics based on current data
+        function updateStatistics() {
+            const allSellers = document.querySelectorAll('.seller-card');
+            const activeSellers = document.querySelectorAll('.seller-card[data-status="active"]');
+            const blockedSellers = document.querySelectorAll('.seller-card[data-status="blocked"]');
+            
+            const statItems = document.querySelectorAll('.stat-number');
+            if (statItems.length >= 3) {
+                statItems[0].textContent = allSellers.length;
+                statItems[1].textContent = activeSellers.length;
+                statItems[2].textContent = blockedSellers.length;
+            }
+        }
+
+        // Auto-refresh functionality (optional)
+        function autoRefresh() {
+            // Uncomment to enable auto-refresh every 60 seconds
+            // setTimeout(() => {
+            //     window.location.reload();
+            // }, 60000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('KrishiRent Seller Management loaded');
+            
+            // Optional: Enable auto-refresh
+            // autoRefresh();
+        });
+    </script>
+</body>
+</html>

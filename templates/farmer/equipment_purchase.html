@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipments for Sale</title>
+    <link rel="icon" href="/media/favi.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #FF9800;
+            --dark-orange: #F57C00;
+            --accent-yellow: #FFC107;
+            --light-bg: #fff8f0;
+            --text: #333;
+            --border: rgba(255, 152, 0, 0.2);
+            --shadow: rgba(255, 152, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--light-bg);
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(255, 152, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255, 152, 0, 0.02) 0%, rgba(255, 193, 7, 0.02) 100%);
+            min-height: 100vh;
+            padding: 0 0 40px;
+            margin: 0;
+            color: var(--text);
+        }
+        
+        /* Header (match equipment_rent.html) */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+            margin-bottom: 20px;
+        }
+        
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        
+        .navbar h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInLeft 1s ease-out 0.3s both;
+        }
+        
+        .navbar h2 i {
+            font-size: 2.2rem;
+            color: var(--accent-yellow);
+            animation: bounce 2s infinite;
+        }
+        
+        .navbar::after {
+            content: '⚙️';
+            position: absolute;
+            right: 30px;
+            font-size: 1.5rem;
+            animation: rotateGear 8s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes floatAnimation {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes rotateGear {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--dark-orange);
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .equipment-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 28px var(--shadow);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+        
+        /* Normal hover effect for available equipment */
+        .equipment-card.available:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+        }
+        
+        /* Blurred style for requested equipment */
+        .equipment-card.requested {
+            filter: blur(3px) brightness(0.7);
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+        
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .status-badge.available { 
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange)); 
+            color: white; 
+        }
+        
+        .status-badge.requested { 
+            background: rgba(255, 152, 0, 0.9); 
+            color: white; 
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(245, 124, 0, 0.92);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .equipment-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f8f9fa;
+        }
+        
+        .no-image {
+            height: 220px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c97b00;
+            font-weight: 500;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin: 0 0 12px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .card-content p {
+            font-size: 1.2rem;
+            color: #27ae60;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* Image rotator */
+        .image-rotator {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            background: #fafafa;
+        }
+        
+        .image-rotator .rotator-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .6s ease;
+        }
+        
+        .image-rotator .rotator-frame.active {
+            opacity: 1;
+        }
+        
+        #purchase-search-form {
+            margin: 10px 0 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        #purchase-search-form input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        /* Enhanced input focus effect */
+        #purchase-search-form input:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        /* Enhanced search button with icon and animations */
+        .search-btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+            background: linear-gradient(135deg, var(--dark-orange), var(--primary-orange));
+        }
+        
+        .search-btn:hover i {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        .search-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(255, 152, 0, 0.3);
+        }
+        
+        .search-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .search-btn:hover::before {
+            left: 100%;
+        }
+        
+        .search-btn i {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        /* Enhanced location button with icon and animations */
+        .location-btn {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--primary-orange);
+            background: white;
+            color: var(--primary-orange);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+        }
+        
+        .location-btn:hover {
+            background: var(--primary-orange);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+        }
+        
+        .location-btn:hover i {
+            animation: locationPulse 0.6s ease-in-out;
+            color: white;
+        }
+        
+        .location-btn:active {
+            transform: translateY(0);
+        }
+        
+        .location-btn i {
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes locationPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Loading state for location button */
+        .location-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .location-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating Back Button */
+        .floating-back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            cursor: pointer;
+            animation: fadeInScale 0.8s ease-out 1s both, floatAnimation 3s ease-in-out infinite 2s;
+        }
+
+        .floating-back-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 152, 0, 0.5);
+            background: linear-gradient(135deg, var(--dark-orange) 0%, var(--primary-orange) 100%);
+        }
+
+        .floating-back-btn:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .floating-back-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .floating-back-btn:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar h2 {
+                font-size: 1.5rem;
+            }
+
+            .navbar h2 i {
+                font-size: 1.8rem;
+            }
+
+            .navbar::after {
+                right: 15px;
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            /* Display 2 cards per row on mobile */
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .equipment-card {
+                margin: 0;
+                border-radius: 14px;
+            }
+
+            .equipment-card img,
+            .image-rotator {
+                height: 180px;
+            }
+
+            .no-image {
+                height: 180px;
+                font-size: 0.9rem;
+            }
+
+            .card-content {
+                padding: 15px;
+            }
+
+            .card-content h3 {
+                font-size: 1rem;
+                margin-bottom: 8px;
+            }
+
+            .card-content p {
+                font-size: 1rem;
+            }
+
+            .status-badge {
+                top: 10px;
+                right: 10px;
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+
+            .overlay {
+                font-size: 0.9rem;
+                padding: 15px;
+            }
+
+            /* Make search form stack on mobile */
+            #purchase-search-form {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            #purchase-search-form input,
+            .search-btn,
+            #purchase-search-form a,
+            .location-btn {
+                width: 100%;
+            }
+
+            .floating-back-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar h2 {
+                font-size: 1.3rem;
+            }
+
+            .navbar h2 i {
+                font-size: 1.6rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            /* Keep 2 cards per row even on very small screens */
+            .equipment-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .equipment-card {
+                border-radius: 12px;
+            }
+
+            .equipment-card img,
+            .image-rotator {
+                height: 150px;
+            }
+
+            .no-image {
+                height: 150px;
+                font-size: 0.85rem;
+            }
+
+            .card-content {
+                padding: 12px;
+            }
+
+            .card-content h3 {
+                font-size: 0.9rem;
+                margin-bottom: 6px;
+            }
+
+            .card-content p {
+                font-size: 0.9rem;
+            }
+
+            .status-badge {
+                top: 8px;
+                right: 8px;
+                padding: 3px 6px;
+                font-size: 0.65rem;
+                letter-spacing: 0.5px;
+            }
+
+            .overlay {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+
+            /* Distance/location text smaller */
+            .card-content div[style*="margin-top:8px"] {
+                font-size: 0.75rem !important;
+                margin-top: 4px !important;
+            }
+
+            .floating-back-btn {
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        /* For very small screens (< 360px) */
+        @media (max-width: 360px) {
+            .equipment-grid {
+                gap: 10px;
+            }
+
+            .card-content {
+                padding: 10px;
+            }
+
+            .card-content h3 {
+                font-size: 0.85rem;
+            }
+
+            .card-content p {
+                font-size: 0.85rem;
+            }
+
+            .equipment-card img,
+            .image-rotator {
+                height: 130px;
+            }
+
+            .no-image {
+                height: 130px;
+                font-size: 0.8rem;
+            }
+
+            .status-badge {
+                font-size: 0.6rem;
+            }
+
+            .overlay {
+                font-size: 0.75rem;
+                padding: 8px;
+            }
+
+            .card-content div[style*="margin-top:8px"] {
+                font-size: 0.7rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Back Button -->
+    <a href="{% url 'dashboard' %}" class="floating-back-btn" title="Back to Dashboard">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <div class="navbar">
+        <h2>
+            <i class="fas fa-tractor"></i>
+            KrishiRent
+        </h2>
+    </div>
+    
+    <div class="container">
+        <h1>Equipments Available for Sale</h1>
+
+        <form id="purchase-search-form" method="get" action="">
+            <input type="text" id="sale-search-input" name="q" value="{{ q|default:'' }}" placeholder="">
+            
+            <!-- Enhanced search button with icon and animations -->
+            <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i>
+                <span>Search</span>
+            </button>
+            
+            {% if q %}
+            <a href="?" style="padding:12px 16px; border-radius:12px; border:1px solid #e9ecef; background:white; color:#555; text-decoration:none; transition: all 0.3s ease;">Clear</a>
+            {% endif %}
+            
+            <!-- Enhanced location button with icon and animations -->
+            <button type="button" id="useMyLocation" title="Sort by nearest to me" class="location-btn">
+                <i class="fas fa-map-marker-alt"></i>
+                <span class="loc-text">My Location</span>
+            </button>
+        </form>
+
+        <div class="equipment-grid">
+            {% for equipment in equipments %}
+            
+            {% if equipment.requested_by_me %}
+                <!-- REQUESTED BY CURRENT USER - SHOW WITH BLUR -->
+                <div class="equipment-card requested">
+                    <div class="status-badge requested">Requested</div>
+                    <div class="image-rotator" data-interval="2500">
+                        {% if equipment.images.all %}
+                            {% for img in equipment.images.all %}
+                                <img class="rotator-frame {% if forloop.first %}active{% endif %}" src="{{ img.image.url }}" alt="{{ equipment.name }}">
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-image">No Image Available</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <h3>{{ equipment.name }}</h3>
+                        <p>₹{{ equipment.purchase_price }}</p>
+                        {% if equipment.seller.location or equipment.distance_km %}
+                        <div style="margin-top:8px; color:#666; font-weight:600;">
+                            {% if equipment.seller.location %}📍 {{ equipment.seller.location }}{% endif %}
+                            {% if equipment.distance_km %}
+                                {% if equipment.seller.location %} • {% endif %}
+                                {{ equipment.distance_km|floatformat:1 }} km away
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="overlay">
+                        <div>⏳ Request Pending</div>
+                        <div style="font-size: 0.9rem; margin-top: 5px;">Already requested by you</div>
+                    </div>
+                </div>
+            {% else %}
+                <!-- AVAILABLE EQUIPMENT - CLICKABLE -->
+                <a href="{% url 'equipment_detail' equipment.id %}" class="equipment-card available">
+                    <div class="status-badge available">Available</div>
+                    <div class="image-rotator" data-interval="2500">
+                        {% if equipment.images.all %}
+                            {% for img in equipment.images.all %}
+                                <img class="rotator-frame {% if forloop.first %}active{% endif %}" src="{{ img.image.url }}" alt="{{ equipment.name }}">
+                            {% endfor %}
+                        {% else %}
+                            <div class="no-image">No Image Available</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <h3>{{ equipment.name }}</h3>
+                        <p>₹{{ equipment.purchase_price }}</p>
+                        {% if equipment.seller.location or equipment.distance_km %}
+                        <div style="margin-top:8px; color:#666; font-weight:600;">
+                            {% if equipment.seller.location %}📍 {{ equipment.seller.location }}{% endif %}
+                            {% if equipment.distance_km %}
+                                {% if equipment.seller.location %} • {% endif %}
+                                {{ equipment.distance_km|floatformat:1 }} km away
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </a>
+            {% endif %}
+            
+            {% empty %}
+            <div style="text-align: center; color: #6c757d; font-size: 1.3rem; margin-top: 60px; padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); grid-column: 1 / -1;">
+                <h3 style="color: #495057; margin-bottom: 10px;">No Equipment Available</h3>
+                <p>There are currently no equipments available for sale.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <script>
+        (function(){
+            // Typing animation for search placeholder
+            const searchInput = document.getElementById('sale-search-input');
+            if (searchInput && !searchInput.value) {
+                const placeholderTexts = [
+                    'Search by name or brand...',
+                    'Try: Tractor, Plow...',
+                    'Find: John Deere, Kubota...',
+                    'Browse equipment for sale...'
+                ];
+                let textIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+                let typingSpeed = 100;
+
+                function typePlaceholder() {
+                    const currentText = placeholderTexts[textIndex];
+                    
+                    if (!isDeleting) {
+                        searchInput.placeholder = currentText.substring(0, charIndex + 1);
+                        charIndex++;
+                        
+                        if (charIndex === currentText.length) {
+                            isDeleting = true;
+                            typingSpeed = 2000; // Pause at end
+                        } else {
+                            typingSpeed = 100;
+                        }
+                    } else {
+                        searchInput.placeholder = currentText.substring(0, charIndex - 1);
+                        charIndex--;
+                        
+                        if (charIndex === 0) {
+                            isDeleting = false;
+                            textIndex = (textIndex + 1) % placeholderTexts.length;
+                            typingSpeed = 500; // Pause before next text
+                        } else {
+                            typingSpeed = 50;
+                        }
+                    }
+                    
+                    setTimeout(typePlaceholder, typingSpeed);
+                }
+
+                // Start typing animation after a short delay
+                setTimeout(typePlaceholder, 500);
+
+                // Stop animation when user focuses on input
+                searchInput.addEventListener('focus', function() {
+                    searchInput.placeholder = 'Search by name or brand...';
+                });
+            }
+
+            const btn = document.getElementById('useMyLocation');
+            if (btn && 'geolocation' in navigator) {
+                btn.addEventListener('click', () => {
+                    const text = btn.querySelector('.loc-text');
+                    const icon = btn.querySelector('i');
+                    const prev = text ? text.textContent : '';
+                    
+                    if (text) text.textContent = 'Locating...';
+                    if (icon) {
+                        icon.className = 'fas fa-spinner';
+                    }
+                    btn.classList.add('loading');
+                    btn.disabled = true;
+                    
+                    navigator.geolocation.getCurrentPosition(
+                        pos => {
+                            const { latitude, longitude } = pos.coords;
+                            const url = new URL(window.location.href);
+                            url.searchParams.set('lat', latitude.toString());
+                            url.searchParams.set('lng', longitude.toString());
+                            window.location.href = url.toString();
+                        },
+                        err => {
+                            alert('Unable to get your location: ' + (err && err.message ? err.message : 'Unknown error'));
+                            if (text) text.textContent = prev;
+                            if (icon) {
+                                icon.className = 'fas fa-map-marker-alt';
+                            }
+                            btn.classList.remove('loading');
+                            btn.disabled = false;
+                        },
+                        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                    );
+                });
+            }
+        })();
+
+        (function(){
+            // Simple per-card image rotator
+            const rotators = document.querySelectorAll('.image-rotator');
+            rotators.forEach(rot => {
+                const frames = rot.querySelectorAll('.rotator-frame');
+                if (!frames || frames.length <= 1) return;
+                let idx = 0;
+                const intervalMs = parseInt(rot.getAttribute('data-interval') || '2500', 10);
+                setInterval(() => {
+                    frames[idx].classList.remove('active');
+                    idx = (idx + 1) % frames.length;
+                    frames[idx].classList.add('active');
+                }, intervalMs);
+            });
+        })();
+    </script>
+</body>
+</html>

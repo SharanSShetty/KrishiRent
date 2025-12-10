@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KrishiRent Dashboard</title>
+  <link rel="icon" href="/media/favi.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-orange: #FF9800;
+      --dark-orange: #F57C00;
+      --light-orange: #FFB74D;
+      --accent-yellow: #FFC107;
+      --text-color: #333;
+      --light-bg: #fff8f0;
+      --border-color: rgba(255, 152, 0, 0.2);
+      --shadow-color: rgba(255, 152, 0, 0.1);
+      --card-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light-bg);
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255, 152, 0, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(255, 152, 0, 0.02) 0%, rgba(255, 193, 7, 0.02) 100%);
+      min-height: 100vh;
+      color: var(--text-color);
+      position: relative;
+      padding-bottom: 80px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF9800' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+      color: white;
+      padding: 20px 30px;
+      box-shadow: 0 4px 20px rgba(255, 152, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      position: relative;
+      overflow: hidden;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .navbar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    
+    .navbar h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      z-index: 1;
+      animation: fadeInLeft 1s ease-out 0.3s both;
+    }
+
+    .navbar h2 i {
+      font-size: 2.2rem;
+      color: var(--accent-yellow);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-8px);
+      }
+      60% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+      animation: fadeInRight 1s ease-out 0.3s both;
+    }
+
+    .notification-icon {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      color: white;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notification-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .notification-icon:hover::before {
+      left: 100%;
+    }
+
+    .notification-icon:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+    }
+
+    .notification-icon i {
+      font-size: 1.4rem;
+      color: var(--accent-yellow);
+      animation: bounce 2s infinite;
+    }
+    
+    .profile {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .profile:hover::before {
+      left: 100%;
+    }
+
+    .profile:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+    }
+    
+    .profile img, .initial-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .initial-circle {
+      background: linear-gradient(135deg, var(--accent-yellow), #FFD54F);
+      color: var(--dark-orange);
+    }
+
+    .initial-circle::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .initial-circle:hover::before {
+      left: 100%;
+    }
+    
+    .profile span {
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+    }
+    
+    .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 30px;
+      animation: fadeInUp 1s ease-out 0.5s both;
+    }
+    
+    .welcome-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 15px 40px var(--shadow-color);
+      border: 1px solid var(--border-color);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInScale 0.8s ease-out;
+    }
+
+    .welcome-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+    }
+    
+    .welcome-card h3 {
+      color: var(--dark-orange);
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .welcome-card h3::before {
+      content: '🌾';
+      font-size: 2.5rem;
+      animation: bounce 2s infinite;
+    }
+    
+    .field {
+      margin-bottom: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(255, 152, 0, 0.05), rgba(255, 193, 7, 0.05));
+      border-radius: 15px;
+      border-left: 4px solid var(--primary-orange);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .field::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 152, 0, 0.1);
+      border-radius: 50%;
+      transform: translate(15px, -15px);
+    }
+
+    .field:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 25px rgba(255, 152, 0, 0.1);
+    }
+    
+    .field strong {
+      color: var(--dark-orange);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .field span {
+      color: var(--text-color);
+      font-size: 1rem;
+    }
+    
+    .navigation-section {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: flex-start;
+    }
+    
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .action-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 32px var(--shadow-color);
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: slideInUp 0.6s ease-out;
+    }
+    
+    .action-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-orange), var(--light-orange));
+    }
+    
+    .action-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(255, 152, 0, 0.15);
+      border-color: rgba(255, 152, 0, 0.3);
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 15px 25px;
+      background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+      color: white;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      margin: 8px 8px 8px 0;
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .action-link:hover::before {
+      left: 100%;
+    }
+    
+    .action-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 152, 0, 0.4);
+      background: linear-gradient(135deg, var(--dark-orange), var(--primary-orange));
+    }
+    
+    .action-link i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+    
+    .logout-link {
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+      box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+    }
+    
+    .logout-link:hover {
+      background: linear-gradient(135deg, #d32f2f, #f44336);
+      box-shadow: 0 10px 25px rgba(244, 67, 54, 0.4);
+    }
+
+    .popup {
+      position: fixed !important;
+      top: 20px !important;
+      right: 20px !important;
+      background: var(--card-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--border-color);
+      padding: 30px;
+      z-index: 99999 !important;
+      box-shadow: 0 20px 60px rgba(255, 152, 0, 0.25);
+      border-radius: 25px;
+      width: 380px;
+      max-width: calc(100vw - 40px);
+      animation: slideInRight 0.4s ease-out;
+      border-left: 5px solid var(--primary-orange);
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+
+    .popup-container {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99999 !important;
+    }
+
+    .popup-container .popup {
+      pointer-events: auto;
+      position: absolute !important;
+      top: 20px !important;
+      right: 20px !important;
+    }
+
+    .popup::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+    }
+
+    .popup h4 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      color: var(--dark-orange);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .popup h4::before {
+      content: '🔔';
+      font-size: 1.8rem;
+      animation: bounce 2s infinite;
+    }
+
+    .popup p {
+      font-size: 1rem;
+      margin: 15px 0;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .popup a {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+      margin-top: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .popup a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .popup a:hover::before {
+      left: 100%;
+    }
+
+    .popup a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 152, 0, 0.4);
+      background: linear-gradient(135deg, var(--dark-orange), var(--primary-orange));
+    }
+
+    .popup a i {
+      margin-right: 8px;
+      font-size: 1.1rem;
+    }
+
+    .popup button {
+      background: rgba(244, 67, 54, 0.1);
+      border: 2px solid rgba(244, 67, 54, 0.2);
+      color: #f44336;
+      cursor: pointer;
+      float: right;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      margin: -15px -15px 0 0;
+    }
+
+    .popup button:hover {
+      background: #f44336;
+      color: white;
+      transform: scale(1.1) rotate(90deg);
+      box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+    }
+
+    .popup.fade-out {
+      animation: slideOutRight 0.4s ease-in forwards;
+    }
+    
+    .popup::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-orange), var(--light-orange));
+      border-radius: 0 0 25px 25px;
+      animation: progressBar 30s linear forwards;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      max-width: 500px;
+      width: 90%;
+      position: relative;
+      overflow: hidden;
+      animation: modalSlideIn 0.4s ease-out;
+    }
+
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-orange), var(--light-orange), var(--accent-yellow));
+    }
+
+    .modal h3 {
+      color: var(--dark-orange);
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal h3::before {
+      content: '⚠️';
+      font-size: 1.8rem;
+    }
+
+    .modal p {
+      color: var(--text-color);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-cancel {
+      background: linear-gradient(135deg, #6c757d, #5a6268);
+      color: white;
+      box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+    }
+
+    .btn-cancel:hover {
+      background: linear-gradient(135deg, #5a6268, #6c757d);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+    }
+
+    .btn-confirm {
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+      color: white;
+      box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+    }
+
+    .btn-confirm:hover {
+      background: linear-gradient(135deg, #d32f2f, #f44336);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+    }
+
+    /* Mobile Profile Dropdown */
+    .mobile-profile-btn {
+      display: none;
+      position: relative;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .profile-dropdown {
+      position: fixed;
+      top: 70px;
+      left: 10px;
+      background: var(--card-bg);
+      backdrop-filter: blur(15px);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 152, 0, 0.25);
+      border: 1px solid var(--border-color);
+      padding: 10px;
+      min-width: 220px;
+      display: none;
+      z-index: 10001;
+      animation: slideDownFade 0.3s ease-out;
+    }
+
+    .profile-dropdown.show {
+      display: block;
+    }
+
+    .profile-dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      color: var(--text-color);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-weight: 500;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    .profile-dropdown-item:hover {
+      background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 193, 7, 0.1));
+      transform: translateX(5px);
+    }
+
+    .profile-dropdown-item i {
+      color: var(--primary-orange);
+      font-size: 1.1rem;
+      width: 20px;
+    }
+
+    .profile-dropdown-item.logout {
+      color: #f44336;
+    }
+
+    .profile-dropdown-item.logout i {
+      color: #f44336;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+      box-shadow: 0 -4px 20px rgba(255, 152, 0, 0.3);
+      z-index: 999;
+      padding: 12px 0;
+    }
+
+    .bottom-nav-items {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: all 0.3s ease;
+      border-radius: 12px;
+      min-width: 60px;
+    }
+
+    .bottom-nav-item:hover,
+    .bottom-nav-item:active {
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.05);
+    }
+
+    .bottom-nav-item i {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      color: var(--accent-yellow);
+    }
+
+    .bottom-nav-item span {
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDownFade {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from { 
+        opacity: 0; 
+        transform: translateX(100%) scale(0.8); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateX(0) scale(1); 
+      }
+    }
+
+    @keyframes slideOutRight {
+      from { 
+        opacity: 1; 
+        transform: translateX(0) scale(1); 
+      }
+      to { 
+        opacity: 0; 
+        transform: translateX(100%) scale(0.8); 
+      }
+    }
+
+    @keyframes progressBar {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+
+    /* Floating chat button */
+    .floating-chat-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(255, 152, 0, 0.35);
+      z-index: 10000;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      text-decoration: none;
+    }
+
+    .floating-chat-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(255, 152, 0, 0.45);
+      background: linear-gradient(135deg, var(--dark-orange), var(--primary-orange));
+    }
+
+    .floating-chat-btn i {
+      font-size: 1.4rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 80px;
+      }
+
+      .navbar {
+        padding: 10px 15px;
+        display: grid;
+        grid-template-columns: 50px 1fr 50px;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .navbar h2 {
+        font-size: 1.3rem;
+        margin: 0;
+        justify-content: center;
+      }
+
+      .navbar h2 i {
+        font-size: 1.5rem;
+      }
+
+      /* Show mobile profile button on left */
+      .mobile-profile-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        grid-column: 1;
+      }
+
+      .mobile-profile-btn:active {
+        transform: scale(0.95);
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .mobile-profile-btn img,
+      .mobile-profile-btn .initial-circle {
+        width: 38px;
+        height: 38px;
+        margin: 0;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+      }
+
+      /* Center the title */
+      .navbar h2 {
+        grid-column: 2;
+      }
+
+      /* Hide desktop profile and position notification on right */
+      .navbar-right {
+        grid-column: 3;
+        position: static;
+        transform: none;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .profile {
+        display: none;
+      }
+
+      .notification-icon {
+        width: 42px;
+        height: 42px;
+        padding: 8px;
+        position: static;
+      }
+
+      .notification-icon i {
+        font-size: 1.2rem;
+      }
+
+      /* Show bottom navigation */
+      .bottom-nav {
+        display: block;
+      }
+
+      /* Hide desktop navigation links */
+      .navigation-section {
+        display: none;
+      }
+      
+      .popup {
+        width: calc(100vw - 40px) !important;
+        right: 20px !important;
+        top: 20px !important;
+        padding: 25px;
+        max-width: none;
+      }
+      
+      .content {
+        padding: 20px 15px;
+      }
+      
+      .welcome-card {
+        padding: 25px;
+      }
+      
+      .welcome-card h3 {
+        font-size: 1.6rem;
+        flex-direction: row;
+        text-align: left;
+        gap: 10px;
+      }
+      
+      .actions-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .action-card {
+        padding: 25px;
+      }
+      
+      .action-link {
+        width: 100%;
+        justify-content: center;
+        margin: 8px 0;
+        padding: 12px 20px;
+        font-size: 0.95rem;
+      }
+
+      .modal {
+        padding: 30px;
+        margin: 20px;
+      }
+
+      .modal-actions {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .floating-chat-btn {
+        bottom: 90px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+      }
+
+      .floating-chat-btn i {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .popup {
+        width: calc(100vw - 30px) !important;
+        right: 15px !important;
+        top: 15px !important;
+        padding: 20px;
+      }
+
+      .navbar {
+        padding: 8px 12px;
+      }
+
+      .navbar h2 {
+        font-size: 1.1rem;
+      }
+
+      .navbar h2 i {
+        font-size: 1.3rem;
+      }
+
+      .mobile-profile-btn,
+      .notification-icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .mobile-profile-btn img,
+      .mobile-profile-btn .initial-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+      }
+
+      .notification-icon i {
+        font-size: 1.1rem;
+      }
+
+      .profile-dropdown {
+        top: 60px;
+        min-width: 200px;
+      }
+
+      .welcome-card h3 {
+        font-size: 1.4rem;
+      }
+
+      .popup h4 {
+        font-size: 1.2rem;
+      }
+
+      .action-link {
+        font-size: 0.9rem;
+        padding: 10px 18px;
+      }
+
+      .modal {
+        padding: 25px;
+        margin: 15px;
+      }
+
+      .bottom-nav-item i {
+        font-size: 1.3rem;
+      }
+
+      .bottom-nav-item span {
+        font-size: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <!-- Mobile Profile Button (Left) -->
+  <button class="mobile-profile-btn" onclick="toggleProfileDropdown(event)" type="button">
+    {% if profile_image %}
+      <img src="{{ profile_image }}" alt="Profile">
+    {% else %}
+      <div class="initial-circle">
+        {{ email|slice:":1"|upper }}
+      </div>
+    {% endif %}
+  </button>
+
+  <!-- Center Title -->
+  <h2>
+    <i class="fas fa-tractor"></i>
+    KrishiRent
+  </h2>
+
+  <!-- Right Side - Notification Icon -->
+  <div class="navbar-right">
+    <a href="{% url 'all_notifications' %}" class="notification-icon">
+      <i class="fas fa-bell"></i>
+    </a>
+    
+    <!-- Desktop Profile (Hidden on Mobile) -->
+    <div class="profile">
+      {% if profile_image %}
+        <img src="{{ profile_image }}" alt="Profile Image">
+      {% else %}
+        <div class="initial-circle">
+          {{ email|slice:":1"|upper }}
+        </div>
+      {% endif %}
+      <span>{{ name|default:email }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Dropdown (Outside navbar, for mobile) -->
+<div class="profile-dropdown" id="profileDropdown">
+  <a href="{% url 'profile' %}" class="profile-dropdown-item">
+    <i class="fas fa-user"></i>
+    <span>View / Edit Profile</span>
+  </a>
+  <button onclick="showLogoutConfirmation()" class="profile-dropdown-item logout" type="button">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Logout</span>
+  </button>
+</div>
+
+<div class="content">
+  <div class="welcome-card">
+    <h3>Welcome to your dashboard</h3>
+    <div class="field">
+      <strong>Email:</strong> 
+      <span>{{ email }}</span>
+    </div>
+    
+    <!-- Desktop Navigation (Hidden on Mobile) -->
+    <div class="navigation-section">
+      <a href="{% url 'profile' %}" class="action-link">
+        <i class="fas fa-user"></i> View / Edit Profile
+      </a>
+      <a href="{% url 'equipment_for_rent' %}" class="action-link">
+        <i class="fas fa-tools"></i> Go to Rent Page
+      </a>
+      <a href="{% url 'equipment_for_purchase' %}" class="action-link">
+        <i class="fas fa-shopping-cart"></i> View Equipment for Purchase
+      </a>
+      <a href="{% url 'my_rentals' %}" class="action-link">
+        <i class="fas fa-clipboard-list"></i> My Rentals
+      </a>
+      <a href="{% url 'my_orders' %}" class="action-link">
+        <i class="fas fa-box"></i> My Orders
+      </a>
+      <button onclick="showLogoutConfirmation()" class="action-link logout-link" style="border: none; cursor: pointer;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-items">
+    <a href="{% url 'equipment_for_rent' %}" class="bottom-nav-item">
+      <i class="fas fa-tools"></i>
+      <span>Rent</span>
+    </a>
+    <a href="{% url 'equipment_for_purchase' %}" class="bottom-nav-item">
+      <i class="fas fa-shopping-cart"></i>
+      <span>Purchase</span>
+    </a>
+    <a href="{% url 'my_rentals' %}" class="bottom-nav-item">
+      <i class="fas fa-clipboard-list"></i>
+      <span>Rentals</span>
+    </a>
+    <a href="{% url 'my_orders' %}" class="bottom-nav-item">
+      <i class="fas fa-box"></i>
+      <span>Orders</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="modal-overlay">
+  <div class="modal">
+    <h3>Confirm Logout</h3>
+    <p>Are you sure you want to logout from your account?<br><strong>{{ email }}</strong></p>
+    <div class="modal-actions">
+      <button onclick="hideLogoutConfirmation()" class="btn btn-cancel">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+      <button onclick="confirmLogout()" class="btn btn-confirm">
+        <i class="fas fa-sign-out-alt"></i> Yes, Logout
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Show popup only for new notifications that haven't been shown as popup yet -->
+{% if new_popup_notification %}
+  <div class="popup-container">
+    <div class="popup" id="popup-{{ new_popup_notification.id }}">
+      <button onclick="closePopup('{{ new_popup_notification.id }}')">&times;</button>
+      <h4>New Notification</h4>
+      <p>{{ new_popup_notification.message }}</p>
+      
+      <!-- Show Pay Deposit button only if equipment request is approved -->
+      {% if new_popup_notification.equipment_request and new_popup_notification.equipment_request.status == 'approved' %}
+        <a href="{% url 'pay_deposit' new_popup_notification.equipment_request.id %}">
+          <i class="fas fa-credit-card"></i> Pay Deposit
+        </a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+<a href="/user/reviews-chat/" class="floating-chat-btn" title="Reviews Chat">
+  <i class="fas fa-robot"></i>
+</a>
+
+<script>
+  // Profile Dropdown Toggle
+  function toggleProfileDropdown(event) {
+    if (event) {
+      event.stopPropagation();
+    }
+    const dropdown = document.getElementById('profileDropdown');
+    dropdown.classList.toggle('show');
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function(e) {
+    const profileBtn = document.querySelector('.mobile-profile-btn');
+    const dropdown = document.getElementById('profileDropdown');
+    
+    if (dropdown && dropdown.classList.contains('show')) {
+      if (!dropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+        dropdown.classList.remove('show');
+      }
+    }
+  });
+
+  // Prevent dropdown from closing when clicking inside it
+  document.addEventListener('DOMContentLoaded', function() {
+    const dropdown = document.getElementById('profileDropdown');
+    if (dropdown) {
+      dropdown.addEventListener('click', function(e) {
+        // Only prevent if clicking on a link, not the logout button
+        if (e.target.tagName === 'A' || e.target.closest('a')) {
+          // Let the link work
+        }
+      });
+    }
+  });
+
+  // Logout Confirmation Functions
+  function showLogoutConfirmation() {
+    // Close profile dropdown if open
+    const dropdown = document.getElementById('profileDropdown');
+    if (dropdown) {
+      dropdown.classList.remove('show');
+    }
+    document.getElementById('logoutModal').classList.add('show');
+  }
+
+  function hideLogoutConfirmation() {
+    document.getElementById('logoutModal').classList.remove('show');
+  }
+
+  function confirmLogout() {
+    window.location.href = "{% url 'logout_view' %}";
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('logoutModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      hideLogoutConfirmation();
+    }
+  });
+
+  // Close modal with Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      hideLogoutConfirmation();
+    }
+  });
+
+  function closePopup(id) {
+    const popup = document.getElementById('popup-' + id);
+    if (popup) {
+      popup.classList.add('fade-out');
+      setTimeout(() => {
+        popup.style.display = 'none';
+        // Mark notification as shown in popup to prevent future popups
+        markNotificationAsShown(id);
+      }, 300);
+    }
+  }
+</script>
+
+<!-- Add CSRF token for AJAX requests -->
+{% csrf_token %}
+
+</body>
+</html>

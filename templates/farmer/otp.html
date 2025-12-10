@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login OTP - KrishiRent</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8faf7; /* Light background matching the app */
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            width: 100% !important;
+        }
+
+        .email-wrapper {
+            background-color: #f8faf7;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .email-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 32px rgba(255, 152, 0, 0.08);
+            border: 1px solid rgba(255, 152, 0, 0.1);
+            max-width: 500px;
+            margin: 20px auto;
+            text-align: left;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .email-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF9800, #FF9800, #FFC107);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+            border-radius: 50%;
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 16px rgba(255, 152, 0, 0.3);
+            position: relative;
+            line-height: 80px; /* Same as height for vertical centering */
+        }
+
+        .tractor-emoji {
+            font-size: 45px;
+            line-height: 80px; /* Match container height */
+            vertical-align: middle;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FF9800;
+            margin: 10px 0 0 0;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: #FF9800; /* KrishiRent orange */
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .otp-display {
+            font-size: 36px;
+            font-weight: bold;
+            color: #FF9800; /* KrishiRent orange */
+            background-color: rgba(255, 152, 0, 0.05); /* Light orange background */
+            border: 1px dashed rgba(255, 152, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 30px auto;
+            display: inline-block; /* To center it */
+            letter-spacing: 3px;
+            text-align: center;
+            max-width: 100%;
+            word-break: break-all;
+        }
+
+        strong {
+            color: #333;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: #999;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* Responsive adjustments */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            .otp-display {
+                font-size: 30px;
+                padding: 15px 20px;
+            }
+            p {
+                font-size: 15px;
+            }
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+            }
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+                line-height: 70px;
+            }
+            .tractor-emoji {
+                font-size: 38px;
+                line-height: 70px;
+            }
+            .brand-name {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <span class="tractor-emoji">🚜</span>
+                </div>
+                <div class="brand-name">KrishiRent</div>
+            </div>
+            <h2>Login OTP</h2>
+            <p>Dear User,</p>
+            <p>Use the following One-Time Password (OTP) to securely log in to your KrishiRent account:</p>
+            <div class="otp-display">{{ otp }}</div>
+            <p>This OTP is valid for <strong>5 minutes</strong> from the time it was sent. Please do not share this code with anyone.</p>
+            <p>If you did not request this login attempt, please ignore this email or contact our support team immediately.</p>
+            <p>Thank you for choosing KrishiRent!</p>
+            <p class="footer-text"><strong>The KrishiRent Team</strong></p>
+        </div>
+    </div>
+</body>
+</html>

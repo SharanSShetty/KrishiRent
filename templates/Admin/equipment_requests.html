@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Equipment Requests</title>
+  <style>
+    /* Basic Reset & Body Styles */
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      background-color: #f3f4f6; /* bg-gray-100 */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header Section */
+    .header-bg {
+      background-color: #4CAF50; /* A shade of green similar to the image */
+      background-image: url('/placeholder.png?height=100&width=100'); /* Placeholder for the pattern */
+      background-repeat: repeat;
+      background-size: 100px; /* Adjust as needed for pattern density */
+      color: #ffffff;
+      padding: 1.5rem 2rem; /* py-6 px-8 */
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+    }
+
+    .header-content {
+      max-width: 72rem; /* max-w-6xl */
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* Changed from space-between as stats are removed */
+      flex-wrap: wrap;
+      gap: 1rem; /* gap-4 */
+    }
+
+    .header-title-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem; /* space-x-4 */
+    }
+
+    .header-title {
+      font-size: 2.25rem; /* text-3xl */
+      font-weight: 700; /* font-bold */
+    }
+
+    .header-subtitle {
+      font-size: 0.875rem; /* text-sm */
+      opacity: 0.8;
+    }
+
+    /* Main Content Area */
+    main {
+      flex: 1; /* flex-1 */
+      padding: 1rem; /* p-4 */
+    }
+
+    @media (min-width: 768px) { /* md:p-8 */
+      main {
+        padding: 2rem;
+      }
+    }
+
+    .main-container {
+      max-width: 64rem; /* max-w-4xl */
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #ffffff;
+      border-radius: 0.5rem; /* rounded-lg */
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+      padding: 1.5rem; /* p-6 */
+    }
+
+    .main-title {
+      font-size: 1.5rem; /* text-2xl */
+      font-weight: 700; /* font-bold */
+      margin-bottom: 1.5rem; /* mb-6 */
+      color: #374151; /* text-gray-800 */
+    }
+
+    /* Individual Request Card */
+    .request-card {
+      background-color: #ffffff;
+      border-radius: 0.5rem; /* rounded-lg */
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* shadow-md */
+      margin-bottom: 1.5rem; /* mb-6 */
+      overflow: hidden;
+      border: 1px solid #e5e7eb; /* border border-gray-200 */
+    }
+
+    .request-header {
+      padding: 1rem; /* p-4 */
+      background-color: #f9fafb; /* bg-gray-50 */
+      border-bottom: 1px solid #e5e7eb; /* border-b border-gray-200 */
+      display: flex;
+      justify-content: flex-start; /* Changed from space-between as edit icon is removed */
+      align-items: center;
+    }
+
+    .request-title {
+      font-size: 1.25rem; /* text-xl */
+      font-weight: 600; /* font-semibold */
+      color: #374151; /* text-gray-800 */
+    }
+
+    .request-details-content {
+      padding: 1rem; /* p-4 */
+      display: flex;
+      flex-direction: column;
+      gap: 1rem; /* space-y-4 */
+    }
+
+    /* Information Sections */
+    .info-section {
+      border-left-width: 4px; /* border-l-4 */
+      padding-left: 0.75rem; /* pl-3 */
+      padding-top: 0.5rem; /* py-2 */
+      padding-bottom: 0.5rem; /* py-2 */
+      border-radius: 0.125rem; /* rounded-sm */
+    }
+
+    .info-section-blue {
+      background-color: #eff6ff; /* bg-blue-50 */
+      border-color: #60a5fa; /* border-blue-400 */
+    }
+
+    .info-section-green {
+      background-color: #ecfdf5; /* bg-green-50 */
+      border-color: #4ade80; /* border-green-400 */
+    }
+
+    .info-section-yellow {
+      background-color: #fffbeb; /* bg-yellow-50 */
+      border-color: #fcd34d; /* border-yellow-400 */
+    }
+
+    .info-section-orange {
+      background-color: #fff7ed; /* bg-orange-50 */
+      border-color: #fbbf24; /* border-orange-400 */
+    }
+
+    .info-label {
+      font-size: 0.875rem; /* text-sm */
+      font-weight: 500; /* font-medium */
+      display: flex;
+      align-items: center;
+    }
+
+    .info-label-blue { color: #1d4ed8; } /* text-blue-700 */
+    .info-label-green { color: #065f46; } /* text-green-700 */
+    .info-label-yellow { color: #b45309; } /* text-yellow-700 */
+    .info-label-orange { color: #c2410c; } /* text-orange-700 */
+
+    .info-value {
+      color: #4b5563; /* text-gray-700 */
+      margin-left: 1.5rem; /* ml-6 */
+    }
+
+    .icon {
+      margin-right: 0.5rem; /* mr-2 */
+    }
+
+    /* Grid Layout for Details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr; /* grid-cols-1 */
+      gap: 1rem; /* gap-4 */
+    }
+
+    @media (min-width: 768px) { /* md:grid-cols-3, md:grid-cols-2 */
+      .details-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .details-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Image Gallery */
+    .image-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem; /* Small gap between images */
+      padding: 0.5rem;
+      border: 1px solid #e5e7eb; /* Light border around the gallery */
+      border-radius: 0.25rem;
+      background-color: #f9fafb;
+      margin-top: 1rem; /* Space above the gallery */
+    }
+
+    .equipment-image {
+      width: 100px; /* Fixed width for thumbnails */
+      height: 100px; /* Fixed height for thumbnails */
+      object-fit: cover; /* Ensures images cover the area without distortion */
+      border-radius: 0.25rem;
+      border: 1px solid #d1d5db; /* Light border for each image */
+    }
+
+    /* Action Buttons */
+    .action-buttons-container {
+      display: flex;
+      flex-direction: column; /* flex-col */
+      gap: 0.5rem; /* space-y-2 */
+      margin-top: 1rem; /* mt-4 */
+    }
+
+    @media (min-width: 640px) { /* sm:flex-row, sm:space-y-0, sm:space-x-4 */
+      .action-buttons-container {
+        flex-direction: row;
+        gap: 0;
+        margin-top: 1rem;
+      }
+      .action-buttons-container > form:first-child {
+        margin-right: 1rem; /* sm:space-x-4 */
+      }
+    }
+
+    .action-button {
+      width: 100%; /* w-full */
+      padding: 0.5rem 1.5rem; /* px-6 py-2 */
+      border-radius: 0.375rem; /* rounded-md */
+      color: #ffffff;
+      transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+      transition-duration: 150ms; /* transition-colors */
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); /* ease-in-out */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) { /* sm:w-auto */
+      .action-button {
+        width: auto;
+      }
+    }
+
+    .approve-button {
+      background-color: #16a34a; /* bg-green-600 */
+    }
+    .approve-button:hover {
+      background-color: #15803d; /* hover:bg-green-700 */
+    }
+
+    .reject-button {
+      background-color: #dc2626; /* bg-red-600 */
+    }
+    .reject-button:hover {
+      background-color: #b91c1c; /* hover:bg-red-700 */
+    }
+
+    /* Empty State */
+    .empty-requests {
+      text-align: center;
+      color: #6b7280; /* text-gray-600 */
+      padding-top: 2rem; /* py-8 */
+      padding-bottom: 2rem; /* py-8 */
+    }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col">
+      <!-- Header Section -->
+      <header class="header-bg">
+          <div class="header-content">
+              <div class="header-title-group">
+                  <!-- Shield Icon (SVG) -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <div>
+                      <h1 class="header-title">Admin Equipment Management</h1>
+                      <p class="header-subtitle">Manage All Equipment Requests</p>
+                  </div>
+              </div>
+              <!-- Analytics/Stat boxes removed from here -->
+          </div>
+      </header>
+
+      <main>
+          <div class="main-container">
+              <h2 class="main-title">All Equipment Requests</h2>
+
+              {% for req in requests %}
+                  <div class="request-card">
+                      <!-- Request Header -->
+                      <div class="request-header">
+                          <h3 class="request-title">{{ req.equipment.name }}</h3>
+                          <!-- Edit Icon removed from here -->
+                      </div>
+
+                      <div class="request-details-content">
+                          <!-- Buyer Information -->
+                          <div class="info-section info-section-blue">
+                              <p class="info-label info-label-blue">
+                                  <!-- User Icon (SVG) -->
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                  Buyer Information:
+                              </p>
+                              <p class="info-value">{{ req.buyer.name }} ({{ req.buyer.email }})</p>
+                          </div>
+
+                          <!-- Equipment Details -->
+                          <div class="details-grid details-grid-3">
+                              <div class="info-section info-section-green">
+                                  <p class="info-label info-label-green">
+                                      <!-- Tag Icon (SVG) -->
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag icon"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414L19 21.414a2 2 0 0 0 3-3L12.586 2.586z"/><circle cx="7" cy="7" r="1"/></svg>
+                                      Type:
+                                  </p>
+                                  <p class="info-value">{{ req.get_request_type_display }}</p>
+                              </div>
+                              <div class="info-section info-section-green">
+                                  <p class="info-label info-label-green">
+                                      <!-- Box Icon (SVG) -->
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box icon"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                                      Equipment:
+                                  </p>
+                                  <p class="info-value">{{ req.equipment.name }}</p>
+                              </div>
+                              <div class="info-section info-section-green">
+                                  <p class="info-label info-label-green">
+                                      <!-- Star Icon (SVG) -->
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                      Description:
+                                  </p>
+                                  <p class="info-value">{{ req.equipment.description }}</p>
+                              </div>
+                          </div>
+
+                          <!-- Image Gallery -->
+                          <div class="image-gallery">
+                              {% for img in equipment.images.all %}
+                                  <img src="{{ img.image.url }}" alt="{{ equipment.name }}" class="equipment-image">
+                              {% endfor %}
+                          </div>
+
+                          <!-- Status and Timestamp -->
+                          <div class="details-grid details-grid-2">
+                              <div class="info-section info-section-yellow">
+                                  <p class="info-label info-label-yellow">
+                                      <!-- Info Icon (SVG) -->
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                      Status:
+                                  </p>
+                                  <p class="info-value">{{ req.get_status_display }}</p>
+                              </div>
+                              <div class="info-section info-section-yellow">
+                                  <p class="info-label info-label-yellow">
+                                      <!-- Calendar Days Icon (SVG) -->
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days icon"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                                      Requested At:
+                                  </p>
+                                  <p class="info-value">{{ req.timestamp }}</p>
+                              </div>
+                          </div>
+
+                          <!-- Action Buttons -->
+                          {% if req.status == 'pending' %}
+                              <div class="action-buttons-container">
+                                  <form method="post" action="{% url 'update_request_status' req.id 'approve' %}">
+                                      {% csrf_token %}
+                                      <button type="submit" class="action-button approve-button">
+                                          <!-- Check Icon (SVG) -->
+                                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check icon"><path d="M20 6 9 17l-5-5"/></svg>
+                                          Approve
+                                      </button>
+                                  </form>
+                                  <form method="post" action="{% url 'update_request_status' req.id 'reject' %}">
+                                      {% csrf_token %}
+                                      <button type="submit" class="action-button reject-button">
+                                          <!-- X Icon (SVG) -->
+                                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x icon"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                          Reject
+                                      </button>
+                                  </form>
+                              </div>
+                          {% else %}
+                              <div class="info-section info-section-orange">
+                                  <p class="info-label info-label-orange">
+                                      <!-- Clipboard Check Icon (SVG) -->
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-check icon"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+                                      Action Taken:
+                                  </p>
+                                  <p class="info-value">{{ req.status|title }}</p>
+                              </div>
+                          {% endif %}
+                      </div>
+                  </div>
+              {% empty %}
+                  <p class="empty-requests">No equipment requests found.</p>
+              {% endfor %}
+          </div>
+      </main>
+  </div>
+</body>
+</html>

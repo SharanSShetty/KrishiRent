@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - KrishiRent</title>
+    <link rel="icon" href="/media/fav.png" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8faf7;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 195, 74, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(76, 175, 80, 0.02) 0%, rgba(205, 220, 57, 0.02) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234CAF50' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .verify-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            width: 100%;
+            max-width: 450px;
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verify-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out 0.3s both;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px);
+            }
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        h2 {
+            color: #4CAF50;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .error-messages {
+            margin-bottom: 25px;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .error-messages p {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            animation: errorSlide 0.5s ease-out;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-messages p::before {
+            content: '\f071';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes errorSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-container {
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+
+        .otp-input-group {
+            position: relative;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .otp-label {
+            display: block;
+            color: #4CAF50;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            border-radius: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            color: #333;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        input[type="text"]::placeholder {
+            color: #bbb;
+            font-size: 18px;
+            letter-spacing: 4px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-icon {
+            font-size: 1.1rem;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .info-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(76, 175, 80, 0.1);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out 0.9s both;
+        }
+
+        .info-box {
+            background: rgba(76, 175, 80, 0.05);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h4 {
+            color: #4CAF50;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .resend-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .resend-form {
+            display: inline-block;
+        }
+
+        .resend-btn {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resend-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .resend-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+        }
+
+        .resend-btn:hover::before {
+            left: 100%;
+        }
+
+        .resend-btn:active {
+            transform: translateY(0);
+        }
+
+        .resend-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .back-link {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            background: rgba(76, 175, 80, 0.1);
+            transform: translateX(-3px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 500px) {
+            .verify-container {
+                padding: 40px 25px;
+                margin: 10px;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .logo-icon {
+                font-size: 3rem;
+            }
+
+            input[type="text"] {
+                padding: 18px;
+                font-size: 20px;
+                letter-spacing: 6px;
+            }
+
+            input[type="text"]::placeholder {
+                font-size: 16px;
+                letter-spacing: 3px;
+            }
+
+            .submit-btn {
+                padding: 16px;
+                font-size: 15px;
+            }
+
+            .resend-section {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .resend-btn, .back-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .verify-container {
+                padding: 30px 20px;
+            }
+
+            .info-box {
+                padding: 15px;
+            }
+
+            input[type="text"] {
+                letter-spacing: 4px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="verify-container">
+        <div class="header-section">
+            <div class="logo-icon">
+                <i class="fas fa-tractor"></i>
+            </div>
+            <h2>KrishiRent</h2>
+            <p class="subtitle">Enter the verification code sent to your email</p>
+        </div>
+
+        {% if messages %}
+            <div class="error-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="form-container">
+            <form method="POST" id="otpForm">
+                {% csrf_token %}
+                
+                <div class="otp-input-group">
+                    <label class="otp-label" for="otpInput">
+                        <i class="fas fa-key"></i> Verification Code
+                    </label>
+                    <input type="text" name="otp" placeholder="000000" required id="otpInput" maxlength="6" pattern="[0-9]{6}">
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-check-circle btn-icon" id="btnIcon"></i>
+                    <span id="btnText">Verify Code</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="info-section">
+            <div class="info-box">
+                <h4>
+                    <i class="fas fa-info-circle"></i>
+                    Security Notice
+                </h4>
+                <p>
+                    Your verification code is valid for 5 minutes. 
+                    Don't share this code with anyone for your security.
+                </p>
+            </div>
+
+            <div class="resend-section">
+                <a href="/login" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Email Login
+                </a>
+                
+                <form method="POST" action="{% url 'resend_otp' %}" class="resend-form" id="resendForm">
+                    {% csrf_token %}
+                    <button type="submit" class="resend-btn" id="resendBtn">
+                        <i class="fas fa-redo" id="resendIcon"></i>
+                        <span id="resendText">Resend OTP</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission handling
+        document.getElementById('otpForm').addEventListener('submit', function(e) {
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            
+            // Add loading state
+            btn.disabled = true;
+            btnIcon.className = 'loading-spinner';
+            btnText.textContent = 'Verifying...';
+            
+            // Add visual feedback
+            btn.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                btn.style.transform = '';
+            }, 150);
+        });
+
+        // Resend form submission handling
+        document.getElementById('resendForm').addEventListener('submit', function(e) {
+            const btn = document.getElementById('resendBtn');
+            const btnText = document.getElementById('resendText');
+            const btnIcon = document.getElementById('resendIcon');
+            
+            // Add loading state
+            btn.disabled = true;
+            btnIcon.className = 'loading-spinner';
+            btnText.textContent = 'Sending...';
+            
+            // Add visual feedback
+            btn.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                btn.style.transform = '';
+            }, 150);
+        });
+
+        // OTP input handling
+        const otpInput = document.getElementById('otpInput');
+        
+        // Auto-format OTP input
+        otpInput.addEventListener('input', function() {
+            // Remove non-numeric characters
+            this.value = this.value.replace(/[^0-9]/g, '');
+            
+            // Limit to 6 digits
+            if (this.value.length > 6) {
+                this.value = this.value.slice(0, 6);
+            }
+            
+            // Visual feedback for valid length
+            if (this.value.length === 6) {
+                this.style.borderColor = '#4CAF50';
+                this.style.boxShadow = '0 0 0 3px rgba(76, 175, 80, 0.1)';
+            } else if (this.value.length > 0) {
+                this.style.borderColor = '#FFA726';
+                this.style.boxShadow = '0 0 0 3px rgba(255, 167, 38, 0.1)';
+            } else {
+                this.style.borderColor = 'rgba(76, 175, 80, 0.2)';
+                this.style.boxShadow = 'none';
+            }
+        });
+
+        // Input focus effects
+        const inputGroup = otpInput.parentElement;
+
+        otpInput.addEventListener('focus', function() {
+            inputGroup.style.transform = 'scale(1.02)';
+        });
+
+        otpInput.addEventListener('blur', function() {
+            inputGroup.style.transform = 'scale(1)';
+        });
+
+        // Auto-submit when 6 digits are entered
+        otpInput.addEventListener('input', function() {
+            if (this.value.length === 6) {
+                setTimeout(() => {
+                    document.getElementById('submitBtn').focus();
+                }, 500);
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target === otpInput) {
+                e.preventDefault();
+                if (otpInput.value.length === 6) {
+                    document.getElementById('submitBtn').click();
+                }
+            }
+        });
+
+        // Paste handling
+        otpInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const paste = (e.clipboardData || window.clipboardData).getData('text');
+            const numericPaste = paste.replace(/[^0-9]/g, '').slice(0, 6);
+            this.value = numericPaste;
+            
+            // Trigger input event for validation
+            this.dispatchEvent(new Event('input'));
+        });
+
+        // Back link functionality
+        document.querySelector('.back-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Add your navigation logic here
+            // window.history.back() or window.location.href = 'email-login.html'
+        });
+
+        // Auto-focus on OTP input when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                otpInput.focus();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

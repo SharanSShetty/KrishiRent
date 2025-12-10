@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - KrishiRent</title>
+    <link rel="icon" href="/media/fav.png" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8faf7;
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 195, 74, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(76, 175, 80, 0.02) 0%, rgba(205, 220, 57, 0.02) 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234CAF50' fill-opacity='0.02'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm0 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hamburger:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            animation: fadeInLeft 1s ease-out 0.3s both;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+            color: #CDDC39;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-8px);
+            }
+
+            60% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 4px 0 20px rgba(76, 175, 80, 0.15);
+            transition: left 0.3s ease;
+            z-index: 2000;
+            padding-top: 80px;
+            border-right: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        .nav-menu.active {
+            left: 0;
+        }
+
+        .nav-menu-header {
+            padding: 20px 30px;
+            border-bottom: 2px solid rgba(76, 175, 80, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .nav-menu-header h3 {
+            color: #4CAF50;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu-header i {
+            color: #CDDC39;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .nav-links li {
+            margin-bottom: 5px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            color: #4CAF50;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .nav-links i {
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .profile-section {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.3s both;
+        }
+
+        .profile-section.highlight-profile {
+            animation: pulse-profile 1.2s ease-in-out 0s 3;
+        }
+
+        @keyframes pulse-profile {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 0 12px rgba(255, 193, 7, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+            }
+        }
+
+        .profile-icon {
+            background: linear-gradient(135deg, #CDDC39, #AFD135);
+            color: #2E7D32;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            user-select: none;
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        .profile-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .profile-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(205, 220, 57, 0.4);
+        }
+
+        .profile-icon:hover::before {
+            left: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 55px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            min-width: 200px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.15);
+            border-radius: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            z-index: 2000;
+            animation: dropdownSlide 0.3s ease-out;
+        }
+
+        @keyframes dropdownSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-content a {
+            color: #4CAF50;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .dropdown-content a:hover {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
+            transform: translateX(5px);
+        }
+
+        .dropdown-content a i {
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+
+        .dropdown:not(:hover) .dropdown-content {
+            animation: dropdownFadeOut 0.2s ease-in forwards;
+        }
+
+        @keyframes dropdownFadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-5px);
+                display: none;
+            }
+        }
+
+        .dashboard-content {
+            padding: 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+        }
+
+        .welcome-section h2 {
+            color: #4CAF50;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .welcome-section h2 i {
+            color: #CDDC39;
+            font-size: 2.2rem;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(76, 175, 80, 0.15);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            animation: modalSlideIn 0.4s ease-out;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(76, 175, 80, 0.1);
+        }
+
+        .modal-header h3 {
+            color: #4CAF50;
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header h3 i {
+            color: #CDDC39;
+            font-size: 2rem;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            color: #4CAF50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label i {
+            color: #8BC34A;
+            width: 20px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            color: #333;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        input[readonly] {
+            background: rgba(76, 175, 80, 0.05);
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 152, 0, 0.3);
+        }
+
+        .location-btn {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .location-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .confirmation-bar {
+            display: none;
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.15);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            z-index: 2500;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .confirmation-bar p {
+            color: #4CAF50;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-bar .button-group {
+            justify-content: center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+        }
+
+        .input-invalid {
+            border-color: #ff6b6b !important;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1) !important;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Floating Action Button for Chat */
+        .fab-chat {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 28px;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .fab-chat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.3s ease;
+        }
+
+        .fab-chat:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(76, 175, 80, 0.4);
+            background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
+        }
+
+        .fab-chat:hover::before {
+            transform: scale(1);
+        }
+
+        .fab-chat:active {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .fab-chat i {
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .fab-chat:hover::after {
+            content: attr(title);
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            animation: tooltipFadeIn 0.3s ease-out 0.5s forwards;
+        }
+
+        @keyframes tooltipFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            .navbar-brand i {
+                font-size: 1.8rem;
+            }
+
+            .profile-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .dropdown-content {
+                top: 50px;
+            }
+
+            .dashboard-content {
+                padding: 20px 15px;
+            }
+
+            .welcome-section {
+                padding: 20px;
+            }
+
+            .welcome-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                padding: 30px 20px;
+                width: 95%;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .confirmation-bar {
+                top: 80px;
+            }
+
+            .nav-menu {
+                width: 280px;
+                left: -280px;
+            }
+
+            .fab-chat {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .fab-chat:hover::after {
+                right: 65px;
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+
+            .welcome-section h2 {
+                font-size: 1.4rem;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .modal-header h3 {
+                font-size: 1.5rem;
+            }
+
+            .dropdown-content {
+                min-width: 180px;
+                top: 45px;
+            }
+
+            .confirmation-bar {
+                top: 70px;
+            }
+
+            .nav-menu {
+                width: 250px;
+                left: -250px;
+            }
+
+            .fab-chat {
+                width: 56px;
+                height: 56px;
+                font-size: 22px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body{% if highlight_profile %} data-highlight-profile="1"{% endif %}>
+    <div class="navbar">
+        <div class="navbar-left">
+            <div class="hamburger" onclick="toggleNavMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="navbar-brand">
+                <i class="fas fa-tractor"></i>
+                <span>KrishiRent - Seller Dashboard</span>
+            </div>
+        </div>
+        <div class="dropdown profile-section">
+            <div class="profile-icon">{{ seller.email|slice:":1"|upper }}</div>
+            <div class="dropdown-content">
+                <a href="#" onclick="openModal()">
+                    <i class="fas fa-user-edit"></i>
+                    Update Profile
+                </a>
+                <a href="#" onclick="showLogoutConfirmation()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Navigation Menu -->
+    <div class="nav-overlay" onclick="closeNavMenu()"></div>
+    <nav class="nav-menu">
+        <div class="nav-menu-header">
+            <h3>
+                <i class="fas fa-bars"></i>
+                Navigation
+            </h3>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active" onclick="closeNavMenu()">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a></li>
+            <li><a href="/add" onclick="closeNavMenu()">
+                    <i class="fas fa-plus-circle"></i>
+                    Add Equipment
+                </a></li>
+            <li><a href="/handlee" onclick="closeNavMenu()">
+                    <i class="fas fa-list"></i>
+                    My Listings
+                </a></li>
+
+            <li>
+                <a href="{% url 'rental_requests_view' %}" onclick="closeNavMenu()">
+                    <i class="fas fa-clipboard-list"></i>
+                    View Rental Requests
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'booked_equipments_view' %}" onclick="closeNavMenu()">
+                    <i class="fas fa-bookmark"></i>
+                    Booked Equipments
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'sold_equipments_view' %}" onclick="closeNavMenu()">
+                    <i class="fas fa-tags"></i>
+                    Sold Equipments
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'seller_complaints_reviews' %}" onclick="closeNavMenu()">
+                    <i class="fas fa-comments"></i>
+                    Complaints & Reviews
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+    <div class="dashboard-content">
+        <div class="welcome-section">
+            <h2>
+                <i class="fas fa-seedling"></i>
+                <span id="greeting"></span>
+            </h2>
+            <p>
+                Manage your agricultural equipment listings, track rentals, and grow your farming business with
+                KrishiRent.
+                Your trusted platform for connecting with farmers who need quality equipment.
+            </p>
+        </div>
+    </div>
+    <!-- Floating Action Button for Chat -->
+    <button class="fab-chat" onclick="window.location.href='/chat'" title="Chat with AI Assistant">
+        <i class="fas fa-robot"></i>
+    </button>
+    <!-- Confirmation Bar -->
+    <div id="logoutConfirmation" class="confirmation-bar">
+        <p id="confirmationMessage">Are you sure you want to logout, {{ seller.username }}?</p>
+        <div class="button-group">
+            <button type="button" class="btn-secondary" onclick="cancelLogout()">
+                <i class="fas fa-times"></i>
+                Cancel
+            </button>
+            <button type="button" class="btn-primary" onclick="confirmLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Confirm
+            </button>
+        </div>
+    </div>
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-user-cog"></i>
+                    Update Profile
+                </h3>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form method="POST" id="profileForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        Email Address
+                    </label>
+                    <input type="email" id="email" value="{{ seller.email }}" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                    <input type="text" id="username" value="{{ seller.username }}" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="fas fa-phone"></i>
+                        Phone Number
+                    </label>
+                    <input type="tel" id="phone" name="phone" value="{{ seller.phone }}"
+                        placeholder="Enter your phone number">
+                    <span id="phoneError" class="error-message"></span>
+                </div>
+                <div class="form-group">
+                    <label for="location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Location
+                    </label>
+                    <textarea name="location" id="location" readonly
+                        placeholder="Click 'Get Location' to fetch your current address">{{ seller.location }}</textarea>
+                    <input type="hidden" name="latitude" id="latitude">
+                    <input type="hidden" name="longitude" id="longitude">
+                    <button type="button" class="location-btn" onclick="getLocation()" id="locationBtn">
+                        <i class="fas fa-map-marker-alt" id="locationIcon"></i>
+                        <span id="locationText">Get Current Location</span>
+                    </button>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary" id="saveBtn">
+                        <i class="fas fa-save" id="saveIcon"></i>
+                        <span id="saveText">Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        let originalPhoneNumber = '';
+        function toggleNavMenu() {
+            const navMenu = document.querySelector('.nav-menu');
+            const navOverlay = document.querySelector('.nav-overlay');
+            const hamburger = document.querySelector('.hamburger');
+            navMenu.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+        function closeNavMenu() {
+            const navMenu = document.querySelector('.nav-menu');
+            const navOverlay = document.querySelector('.nav-overlay');
+            const hamburger = document.querySelector('.hamburger');
+            navMenu.classList.remove('active');
+            navOverlay.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        function setGreeting() {
+            const hour = new Date().getHours();
+            const username = "{{ seller.username }}";
+            const greetingElement = document.getElementById("greeting");
+            if (hour < 12) {
+                greetingElement.textContent = `Good Morning, ${username}`;
+            } else if (hour < 18) {
+                greetingElement.textContent = `Good Afternoon, ${username}`;
+            } else {
+                greetingElement.textContent = `Good Evening, ${username}`;
+            }
+        }
+        const sellerUsername = "{{ seller.username }}";
+        function openModal() {
+            const phoneInput = document.getElementById("phone");
+            originalPhoneNumber = phoneInput.value;
+            document.getElementById("profileModal").style.display = "block";
+            document.body.style.overflow = "hidden";
+            validatePhoneNumber(phoneInput);
+        }
+        function closeModal() {
+            const phoneInput = document.getElementById("phone");
+            const phoneError = document.getElementById('phoneError');
+            const saveBtn = document.getElementById('saveBtn');
+            phoneInput.value = originalPhoneNumber;
+            phoneError.textContent = '';
+            phoneInput.classList.remove('input-invalid');
+            saveBtn.disabled = false;
+            document.getElementById("profileModal").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+        function showLogoutConfirmation() {
+            document.getElementById("confirmationMessage").textContent = `Are you sure you want to logout, ${sellerUsername}?`;
+            document.getElementById("logoutConfirmation").style.display = "block";
+            document.body.style.overflow = "hidden";
+            document.querySelector(".dropdown-content").style.display = "none";
+        }
+        function cancelLogout() {
+            const confirmationBar = document.getElementById("logoutConfirmation");
+            confirmationBar.style.animation = "slideOut 0.3s ease-out forwards";
+            setTimeout(() => {
+                confirmationBar.style.display = "none";
+                confirmationBar.style.animation = "";
+                document.body.style.overflow = "auto";
+            }, 300);
+        }
+        function confirmLogout() {
+            window.location.href = "{% url 'logout' %}";
+        }
+        window.onclick = function (event) {
+            const modal = document.getElementById("profileModal");
+            const confirmationBar = document.getElementById("logoutConfirmation");
+            if (event.target === modal) {
+                closeModal();
+            }
+            if (event.target === confirmationBar) {
+                cancelLogout();
+            }
+        }
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeModal();
+                cancelLogout();
+                closeNavMenu();
+            }
+        });
+        function getLocation() {
+            const btn = document.getElementById("locationBtn");
+            const btnText = document.getElementById("locationText");
+            const btnIcon = document.getElementById("locationIcon");
+            if (navigator.geolocation) {
+                btn.disabled = true;
+                btnIcon.className = 'loading-spinner';
+                btnText.textContent = 'Getting Location...';
+                navigator.geolocation.getCurrentPosition(showPosition, handleError, {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+        function showPosition(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            document.getElementById("latitude").value = lat;
+            document.getElementById("longitude").value = lon;
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+                .then(response => response.json())
+                .then(data => {
+                    const address = data.display_name;
+                    document.getElementById("location").value = address;
+                    resetLocationButton(true);
+                })
+                .catch(error => {
+                    console.error('Error fetching address:', error);
+                    alert("Error fetching address. Please try again.");
+                    resetLocationButton(false);
+                });
+        }
+        function handleError(error) {
+            let message = "Error getting location: ";
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    message += "Location access denied by user.";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    message += "Location information is unavailable.";
+                    break;
+                case error.TIMEOUT:
+                    message += "Location request timed out.";
+                    break;
+                default:
+                    message += "An unknown error occurred.";
+                    break;
+            }
+            alert(message);
+            resetLocationButton(false);
+        }
+        function resetLocationButton(success) {
+            const btn = document.getElementById("locationBtn");
+            const btnText = document.getElementById("locationText");
+            const btnIcon = document.getElementById("locationIcon");
+            btn.disabled = false;
+            if (success) {
+                btnIcon.className = 'fas fa-check';
+                btnText.textContent = 'Location Updated';
+                btn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+                setTimeout(() => {
+                    btnIcon.className = 'fas fa-map-marker-alt';
+                    btnText.textContent = 'Get Current Location';
+                    btn.style.background = 'linear-gradient(135deg, #2196F3, #1976D2)';
+                }, 2000);
+            } else {
+                btnIcon.className = 'fas fa-map-marker-alt';
+                btnText.textContent = 'Get Current Location';
+            }
+        }
+        document.getElementById('profileForm').addEventListener('submit', function (e) {
+            const saveBtn = document.getElementById('saveBtn');
+            if (saveBtn.disabled) {
+                e.preventDefault();
+                return;
+            }
+            const btnText = document.getElementById('saveText');
+            const btnIcon = document.getElementById('saveIcon');
+            saveBtn.disabled = true;
+            btnIcon.className = 'loading-spinner';
+            btnText.textContent = 'Saving...';
+            saveBtn.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                saveBtn.style.transform = '';
+            }, 150);
+        });
+        function validatePhoneNumber(phoneInput) {
+            let value = phoneInput.value.replace(/\D/g, '');
+            if (value.length > 10) {
+                value = value.slice(0, 10);
+            }
+            phoneInput.value = value;
+            const phoneError = document.getElementById('phoneError');
+            const saveBtn = document.getElementById('saveBtn');
+            if (value.length === 10) {
+                phoneError.textContent = '';
+                phoneInput.classList.remove('input-invalid');
+                saveBtn.disabled = false;
+            } else {
+                phoneError.textContent = 'Phone number must be exactly 10 digits.';
+                phoneInput.classList.add('input-invalid');
+                saveBtn.disabled = true;
+            }
+        }
+        document.getElementById('phone').addEventListener('input', function (e) {
+            validatePhoneNumber(e.target);
+        });
+        document.getElementById('profileModal').addEventListener('transitionend', function () {
+            if (this.style.display === 'block') {
+                document.getElementById('phone').focus();
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdown = document.querySelector('.dropdown');
+            const dropdownContent = document.querySelector('.dropdown-content');
+
+            let hideTimeout;
+            dropdown.addEventListener('mouseenter', function () {
+                clearTimeout(hideTimeout);
+                dropdownContent.style.display = 'block';
+            });
+            dropdown.addEventListener('mouseleave', function () {
+                hideTimeout = setTimeout(function () {
+                    dropdownContent.style.display = 'none';
+                }, 200);
+            });
+            dropdownContent.addEventListener('mouseenter', function () {
+                clearTimeout(hideTimeout);
+            });
+            dropdownContent.addEventListener('mouseleave', function () {
+                hideTimeout = setTimeout(function () {
+                    dropdownContent.style.display = 'none';
+                }, 200);
+            });
+            dropdown.querySelector('.profile-icon').addEventListener('click', function (e) {
+                e.stopPropagation();
+                dropdownContent.style.display = dropdownContent.style.display === 'block' ? 'none' : 'block';
+            });
+            document.addEventListener('click', function (event) {
+                if (!dropdown.contains(event.target)) {
+                    dropdownContent.style.display = 'none';
+                }
+            });
+            setGreeting();
+            const phoneInput = document.getElementById('phone');
+            if (phoneInput) {
+                validatePhoneNumber(phoneInput);
+            }
+
+            // If redirected from add_equipment with highlight flag, highlight profile and open modal
+            try {
+                const body = document.body;
+                if (body && body.dataset && body.dataset.highlightProfile === '1') {
+                    const profileSection = document.querySelector('.profile-section');
+                    if (profileSection) {
+                        profileSection.classList.add('highlight-profile');
+                    }
+                    openModal();
+                }
+            } catch (e) {
+            }
+        });
+    </script>
+</body>
+
+</html>

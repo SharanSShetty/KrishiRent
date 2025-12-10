@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Rejected - KrishiRent</title>
+    <style>
+        /* Email-safe CSS */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8faf7;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .greeting {
+            font-size: 24px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .equipment-container {
+            background: linear-gradient(135deg, #fef7f7 0%, #fdeaea 100%);
+            border: 2px solid #f44336;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .equipment-label {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .equipment-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f44336;
+            margin: 10px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background-color: #f44336;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+
+        .info-notice {
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .info-notice h3 {
+            color: #1565c0;
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-notice p {
+            color: #1565c0;
+            margin: 0 0 10px 0;
+            font-size: 14px;
+        }
+
+        .info-notice ul {
+            color: #1565c0;
+            margin: 10px 0 0 20px;
+            font-size: 14px;
+        }
+
+        .info-notice li {
+            margin-bottom: 5px;
+        }
+
+        .info-icon {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .support-section {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .support-section h3 {
+            color: #4CAF50;
+            margin: 0 0 15px 0;
+            font-size: 18px;
+        }
+
+        .support-section p {
+            color: #666666;
+            margin: 0 0 15px 0;
+            font-size: 14px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-message {
+            font-size: 16px;
+            color: #666666;
+            margin-top: 30px;
+            font-weight: 400;
+        }
+
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .equipment-name {
+                font-size: 20px;
+            }
+
+            .greeting {
+                font-size: 20px;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .email-container {
+                background-color: #1a1a1a;
+            }
+
+            .content {
+                color: #ffffff;
+            }
+
+            .message {
+                color: #cccccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <span class="header-icon">🚜</span>
+            <h1>KrishiRent</h1>
+            <p>Farm Equipment Rental Platform</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <div class="greeting">Hello {{ seller.name }},</div>
+
+            <p class="message">
+                We regret to inform you that your equipment listing has been reviewed 
+                and unfortunately cannot be approved at this time.
+            </p>
+
+            <!-- Equipment Container -->
+            <div class="equipment-container">
+                <div class="equipment-label">Rejected Equipment</div>
+                <div class="equipment-name">{{ equipment_name }}</div>
+                <div class="status-badge">✗ Not Approved</div>
+            </div>
+
+            <!-- Info Notice -->
+            <div class="info-notice">
+                <h3>
+                    <span class="info-icon">ℹ️</span>
+                    Common Reasons for Rejection
+                </h3>
+                <p>Equipment listings may be rejected for various reasons, including:</p>
+                <ul>
+                    <li>Incomplete or unclear equipment information</li>
+                    <li>Poor quality or insufficient photos</li>
+                    <li>Equipment condition doesn't meet our standards</li>
+                    <li>Missing required documentation or certifications</li>
+                    <li>Pricing outside acceptable range</li>
+                </ul>
+            </div>
+
+            <!-- Support Section -->
+            <div class="support-section">
+                <h3>Need Help?</h3>
+                <p>
+                    If you have questions about the rejection or would like to resubmit 
+                    your equipment with improvements, our support team is here to help.
+                </p>
+                <a href="mailto:support@krishirent.com" class="contact-button">Contact Support</a>
+            </div>
+
+            <p class="footer-message">
+                We appreciate your interest in joining our platform and encourage you to try again.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
